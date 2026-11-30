@@ -1,0 +1,96 @@
+{
+  "by_behavior": {
+    "smooth-away": {
+      "attempts": 42,
+      "captures": 17,
+      "capture_rate": 0.40476190476190477,
+      "median_success_seconds": 32.050000000000004,
+      "capped_seconds": 43.12619047619048,
+      "mean_base_return": -4.577619047618908,
+      "mean_shaped_return": -0.219518353398957
+    },
+    "inner-perimeter": {
+      "attempts": 42,
+      "captures": 21,
+      "capture_rate": 0.5,
+      "median_success_seconds": 37.2,
+      "capped_seconds": 43.16428571428571,
+      "mean_base_return": -3.6328571428570036,
+      "mean_shaped_return": 2.2849748518390185
+    },
+    "circle": {
+      "attempts": 42,
+      "captures": 33,
+      "capture_rate": 0.7857142857142857,
+      "median_success_seconds": 19.25,
+      "capped_seconds": 25.388095238095243,
+      "mean_base_return": 2.7795238095238752,
+      "mean_shaped_return": 6.117681932015048
+    },
+    "directional-weave": {
+      "attempts": 42,
+      "captures": 42,
+      "capture_rate": 1.0,
+      "median_success_seconds": 23.05,
+      "capped_seconds": 23.202380952380956,
+      "mean_base_return": 5.359523809523865,
+      "mean_shaped_return": 9.198525460896173
+    }
+  },
+  "macro_capture": 0.6726190476190477,
+  "capped_seconds": 33.7202380952381,
+  "stage": 4,
+  "kind": "selection",
+  "transition": 655360,
+  "worker_stage_exposure": [
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ],
+    [
+      0,
+      0,
+      0,
+      81920
+    ]
+  ],
+  "model_sha256": "3ff3a722dd73205810e9adffeaa3c8d776ac5234e9ce4672dd445c2f2285b7e4"
+}

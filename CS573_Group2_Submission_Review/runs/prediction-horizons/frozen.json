@@ -1,0 +1,40 @@
+{
+  "models": {
+    "confirm/ppo-control-501-0.9985": "d788f6544265fe981144c1f0e83d6ef63a7c96a63aff6b07aa754409a835df3f",
+    "confirm/ppo-control-502-0.9985": "443d19dd30c96cc132c49f5d5a7c7602bea1eb791b9e0964ffcdae0347131637",
+    "confirm/ppo-control-503-0.9985": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+  },
+  "test_manifest": "4499601321ee27090fcac94f9e072f6b960045181f73ff9db203d110443bccdd",
+  "selected": "ppo-control-503-0.9985",
+  "setting": "control",
+  "source": {
+    "baselines.py": "254c01e9289df89e809d190d58a14e0613deb3bbf9becabb26261ff079fe05d6",
+    "benchmark.py": "1fc1cda788ce60af2bec56259cb6a3fb8093b0117847c52876efa8eac587a76b",
+    "curriculum.py": "5b890ab41d2c602efd48597fd9c784211dfb889dbddf53c5419cbd7f7b38be63",
+    "demo.py": "8323a8ed197354a9fdeb5d5bac53c4fc8f7941ddd35f9783a0a7758ba76cf26f",
+    "environment.py": "b09964e512a116c8bd768ce30079bd74752e3884d36af4459b7d883197938c6a",
+    "evader_paths.py": "960ebf81f799267336a43cc27af38c372ea00884f6a5bc9dcdadf749b63ff294",
+    "evaluate.py": "c27cd5803ca31fc89bb67840e2d7537ea9d06e270316137ccdc52df62c865dbf",
+    "experiment.py": "ca001b3cc6d8568f00073c3fcc2b52e71ed45a90bb1bd27499987f738cd66307",
+    "experiment_env.py": "caf87924ce1f8c01b998677da7725c1aeafff7407d2ba77f9ea9a0037d7e0418",
+    "fast_render.py": "a6a07651152ddba85337b888977dd3662af964aba306a4ad07eba919b73d12b4",
+    "hardware.py": "9868dbe0f6b0fad0ff7f3b5e1ee08948bf7bf64f6b4a4e42df4e826645c83f0d",
+    "play_pursuit.py": "a0f3d6be9b4ce115dab5dd32e5e3092b11f068ed3098a8597e4c6de193a3c85d",
+    "progress_ui.py": "5f5630901ebb9f74ad1e9d7b8c05b45d3fd24826f0d2fd6a33cf9fd652b83499",
+    "render_benchmark.py": "5e415346d85483b9f866c5cc519a18e8196700d809350b4704ca25cea6158e7f",
+    "replay_clean_evaders.py": "290c4a99e0066a5073aa0f8351db32f8edaa4fd9d9a0b285cac9b7210ceed08c",
+    "replay_speed_sweep.py": "e3ade32a748c60b42e0274dbb1913f2dfd985c11fe230d3d22bd2addce940a8b",
+    "report.py": "42a9b03c93ee6594407c5a7a1bfd7be66fa057f1a78322d788bb60bbacca954a",
+    "runtime.py": "295c38e33a59d456ebc6b84761a666449fc636ea81f68538546f59c4d418c72e",
+    "run_all.py": "20a78ae1f5f3fcaa793ebde05437bd5dbed3b6ca693d70bd7708e78c1944a9d5",
+    "scheduling.py": "a05871e5e92bd724abf60e8fd48e54a264bb6db03312312cb78b9c8de523be07",
+    "scripted_scenarios.py": "6ebd4f34b410911730df060e6a9274d7151ef7cb87b7d60e60f593e4c31dfff8",
+    "start_scenarios.py": "61e8dd2bda0aff7951236e52ddec866577941cc82fd5bd13a63cb64690e0257d",
+    "train.py": "18258c6b4bf583179f9a94610c8dac2c95c79cf1bd0522873ec547da780b5b0b",
+    "train_clean_evaders.py": "ab75980d6eada120c34e0dabe29bd4d2a648b9315e795a98cf8e76e4c3144194",
+    "train_final_ppo.py": "aa6203e5054647c1ebb4ae03449dd261c857f2311110258bbfa778e97edfdf2a",
+    "train_speed_sweep.py": "a12457a4ef23914ca712a1e5360b3366781bdaa9506ff56b5721840614c818c0",
+    "tuning.py": "209a563739ab1b7ebb252243c8bb75f52b887cc614713b1fee84018db65f0639",
+    "visualize.py": "77a94cecebc9af362b4ed6211690030a65b6dd524885e618ca743279c2805dfa"
+  }
+}

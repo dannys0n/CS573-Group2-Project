@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pursuit Lab</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f2f5f1;color:#192d2b;font:16px system-ui,sans-serif} main{max-width:1020px;margin:auto;padding:28px} h1{margin:0 0 16px;font-size:36px;letter-spacing:-.04em} .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start} canvas{display:block;width:100%;aspect-ratio:1;background:#fff;border:1px solid #aabdb3;border-radius:12px;touch-action:none} aside{background:white;padding:17px;border:1px solid #d7e2d9;border-radius:12px} label{display:block;margin:0 0 12px;font-weight:600} select,button{font:inherit;width:100%;min-height:38px;margin-top:4px;border:1px solid #b6c9bd;border-radius:7px;background:white;color:inherit;padding:5px 8px} button{cursor:pointer} button.primary{background:#164e45;color:white;border-color:#164e45} button[aria-pressed=true]{outline:2px solid #237e6d} .row{display:flex;gap:8px} .row>*{flex:1} .status{min-height:2em;font-weight:650} p{font-size:14px;line-height:1.45} small{color:#3d5551} @media(max-width:690px){main{padding:12px}.layout{grid-template-columns:1fr}aside{grid-row:1}}
+[hidden]{display:none} input[type=range]{display:block;width:100%;margin:8px 0;accent-color:#164e45} output{float:right} .status[data-outcome]{padding:8px 10px;border-radius:6px} .status[data-outcome=capture]{background:#d9f2df;color:#12632c} .status[data-outcome=failure]{background:#fbe2e2;color:#9b2424}
+</style>
+<main>
+<h1>Pursuit Lab</h1>
+<div class="layout">
+<section>
+<canvas id="arena" width="660" height="660" aria-label="Arena with chaser and evader positions"></canvas>
+<p id="stats" role="status"></p>
+</section>
+<aside>
+<label>Evader control<select id="mode"><option value="manual">Manual</option><option value="scripted">Scripted behavior</option></select></label>
+<label id="behaviorField" hidden>Evader behavior<select id="behavior"></select></label>
+<label>Chaser<select id="chaser"></select></label>
+<label>Chaser speed cap<select id="cap"></select></label>
+<label for="speed">Playback speed <output id="speedValue" for="speed">1x</output><input id="speed" type="range" min="1" max="16" step="1" value="1"></label>
+<div class="row"><button id="placeCat">Place chaser</button><button id="placeMouse">Place evader</button></div>
+<div class="row"><button id="start" class="primary">Start</button><button id="restart">Restart</button></div>
+<p id="status" class="status" aria-live="polite">Loading models…</p>
+<p>Click a placement button, then click the arena. Use <strong>WASD</strong> or arrow keys to accelerate the evader. <strong>Space</strong> starts or pauses. <strong>R</strong> restarts.</p>
+</aside>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('arena'), ctx = canvas.getContext('2d'), size = canvas.width;
+const keys = new Set(), trails = [[], []];
+let starts;
+const movement = new Set(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright']);
+let positions, state, placing = null, running = false, pending = false, ready = false;
+const status = (message, outcome) => {
+  const element = $('status');
+  element.textContent = message;
+  if(outcome)element.dataset.outcome=outcome;
+  else delete element.dataset.outcome;
+};
+const point = ([x,y]) => [size*x/3, size*(1-y/3)];
+function draw(){
+  ctx.clearRect(0,0,size,size);
+  for(let i=1;i<6;i++){
+    const line=i*size/6; ctx.strokeStyle='#e3ebe5';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(line,0);ctx.lineTo(line,size);
+    ctx.moveTo(0,line);ctx.lineTo(size,line);ctx.stroke();
+  }
+  if(!positions)return;
+  positions.forEach((p,i)=>{
+    const color=i?'#d26619':'#2262a9';
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+    trails[i].forEach((q,j)=>j?ctx.lineTo(...point(q)):ctx.moveTo(...point(q)));
+    ctx.stroke();
+    const terminal=state?.done&&placing===null&&ready;
+    ctx.fillStyle=terminal?(state.outcome==='Captured'?'#15803d':'#c62828'):color;
+    ctx.beginPath();ctx.arc(...point(p),terminal?12:8,0,2*Math.PI);ctx.fill();
+    if(terminal){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+  });
+  $('stats').textContent=state?'Time '+state.time.toFixed(2)+' s  ·  Gap '+state.gap.toFixed(2)+'  ·  Chaser '+state.chaser_speed.toFixed(2)+' u/s  ·  Evader '+state.mouse_speed.toFixed(2)+' u/s':'';
+}
+async function request(path,data){
+  const options=data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{};
+  const response=await fetch(path,options), result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Simulator request failed.');
+  return result;
+}
+function active(value){
+  running=value; $('start').textContent=value?'Pause':'Start';
+}
+async function reset(useDefault=false, resume=false){
+  const requested = useDefault ? null : positions?.map(p=>p.slice());
+  active(false);
+  while(pending)await new Promise(resolve=>setTimeout(resolve,10));
+  pending=true;
+  try {
+    const data={behavior:$('behavior').value,cap:$('cap').value,chaser:$('chaser').value};
+    if(requested)data.positions=requested;
+    state=await request('/reset',data);
+    positions=state.positions; starts=positions.map(p=>p.slice()); trails.forEach(t=>t.length=0);
+    ready=true; status(resume?'Running':'Ready'); active(resume); draw();
+  } catch(error){status(error.message)} finally {pending=false}
+}
+function choose(i){
+  if(pending)return;
+  active(false); if(starts)positions=starts.map(p=>p.slice());
+  placing=i; ready=false; draw();
+  for(const [id,index] of [['placeCat',0],['placeMouse',1]])$(id).setAttribute('aria-pressed',index===i);
+  status(i===0?'Click the chaser start.':'Click the evader start.');
+}
+canvas.addEventListener('pointerdown',async event=>{
+  if(placing===null||pending||!positions)return;
+  const box=canvas.getBoundingClientRect(), clamp=x=>Math.max(.05,Math.min(2.95,x));
+  positions[placing]=[clamp(3*(event.clientX-box.left)/box.width),clamp(3*(1-(event.clientY-box.top)/box.height))];
+  placing=null; $('placeCat').setAttribute('aria-pressed',false);$('placeMouse').setAttribute('aria-pressed',false);
+  draw(); await reset();
+});
+async function go(){
+  if(pending||placing!==null)return;
+  if(running){active(false);status('Paused');return}
+  if(!ready||state.done){
+    if(starts)positions=starts;
+    await reset(false,true);
+    return;
+  }
+  if(!starts)starts=positions.map(p=>p.slice());
+  active(true);status('Running');
+}
+$('mode').onchange=()=>{$('behaviorField').hidden=$('mode').value==='manual'};
+$('speed').oninput=()=>{$('speedValue').textContent=$('speed').value+'x'};
+$('start').onclick=go;
+$('restart').onclick=()=>{if(starts)positions=starts;reset(false,running)};
+$('placeCat').onclick=()=>choose(0);
+$('placeMouse').onclick=()=>choose(1);
+$('behavior').onchange=()=>{starts=null;reset(true)};
+for(const id of ['cap','chaser'])$(id).onchange=()=>{if(starts)positions=starts;reset()};
+window.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['SELECT','INPUT'].includes(e.target.tagName))return;
+  if(movement.has(k)){keys.add(k);e.preventDefault()}
+  if(!e.repeat && k===' '){e.preventDefault();go()}
+  if(!e.repeat && k==='r')$('restart').click();
+});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>keys.clear());
+setInterval(async ()=>{
+  if(!running||pending)return;
+  pending=true;
+  const has=(...list)=>list.some(k=>keys.has(k));
+  try {
+    state=await request('/step',{steps:Number($('speed').value),scripted:$('mode').value==='scripted',
+      direction:[Number(has('d','arrowright'))-Number(has('a','arrowleft')),Number(has('w','arrowup'))-Number(has('s','arrowdown'))]});
+    positions=state.positions;
+    for(const frame of state.frames)frame.forEach((p,i)=>{trails[i].push(p);if(trails[i].length>75)trails[i].shift()});
+    if(state.done){active(false);status(state.outcome==='Captured'?'Capture successful':'Capture failed · Time expired',state.outcome==='Captured'?'capture':'failure')}
+    draw();
+  } catch(error){active(false);status(error.message)} finally {pending=false}
+},50);
+(async()=>{
+  try{
+    const config=await request('/options');
+    for(const [id,list] of [['behavior',config.behaviors],['cap',config.caps],['chaser',config.chasers]]) {
+      for(const item of list)$(id).add(new Option(id==='cap'?Number(item).toFixed(2)+' units/s':item,item));
+    }
+    $('chaser').selectedIndex=2;
+    await reset(true);
+  }catch(error){status(error.message)}
+})();
+</script>
+</html>

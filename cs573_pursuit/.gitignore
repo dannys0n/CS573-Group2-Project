@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+runs/*
+!runs/prediction-horizons/
+results/
+smoke_results/
+
+smoke_artifacts/
+
+terminal_logs/
+
+# Optional outputs and intermediate artifacts for the frozen run
+runs/prediction-horizons/replay-logs/
+runs/prediction-horizons/**/*.log
+runs/prediction-horizons/test-replay.mp4
+runs/prediction-horizons/**/last.zip
+runs/prediction-horizons/**/training_episodes.jsonl
+runs/prediction-horizons/test-*.json
+runs/prediction-horizons/*_learning_curves.png

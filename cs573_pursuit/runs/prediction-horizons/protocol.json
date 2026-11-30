@@ -1,0 +1,66 @@
+{
+  "settings": {
+    "control": [
+      0.0001,
+      0.0,
+      0.0
+    ],
+    "horizon-1": [
+      0.0001,
+      0.4,
+      0.5
+    ],
+    "horizon-2": [
+      0.0001,
+      0.4,
+      1.0
+    ],
+    "horizon-3": [
+      0.0001,
+      0.4,
+      1.5
+    ],
+    "horizon-4": [
+      0.0001,
+      0.4,
+      2.0
+    ]
+  },
+  "horizon_sweep": true,
+  "screen_seeds": [
+    401,
+    402,
+    403
+  ],
+  "confirm_seeds": [
+    501,
+    502,
+    503
+  ],
+  "screen_transitions": 655360,
+  "confirm_transitions": 1409024,
+  "caps": [
+    0.2,
+    0.17,
+    0.15
+  ],
+  "starts": [
+    "close behind",
+    "opposite end",
+    "center",
+    "bottom-left",
+    "bottom-right",
+    "top-left",
+    "top-right"
+  ],
+  "familiar": [
+    "smooth-away",
+    "inner-perimeter",
+    "circle",
+    "directional-weave"
+  ],
+  "unseen": "figure-eight",
+  "sealed_test": "4499601321ee27090fcac94f9e072f6b960045181f73ff9db203d110443bccdd",
+  "ranking": "Mean validation capture rate across seeds, then lower capped time",
+  "smoke": false
+}

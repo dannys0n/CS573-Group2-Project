@@ -1,0 +1,3700 @@
+{
+  "checkpoints": [
+    {
+      "behavior": "smooth-away",
+      "seed": 111000000,
+      "orientation": 0,
+      "phase": 0.01812130863200201,
+      "offset": [
+        -0.19777393950316613,
+        0.0029497798434934275
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.9522260604968338,
+        1.5029497798434934
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 0.19779593612540955,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000001,
+      "orientation": 1,
+      "phase": 0.391096710340163,
+      "offset": [
+        0.05591742448824388,
+        -0.30538724829772024
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.5559174244882439,
+        1.8446127517022797
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 0.31046437764138396,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000100,
+      "orientation": 1,
+      "phase": 0.9611158984098676,
+      "offset": [
+        1.0226464446598635,
+        -2.004460115073187
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.5226464446598635,
+        0.14553988492681313
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.2502591192337547,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000101,
+      "orientation": 2,
+      "phase": 0.38261686452254495,
+      "offset": [
+        1.8842843626270143,
+        -0.04711228548330837
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7342843626270144,
+        1.4528877145166916
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.8848732388901261,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000200,
+      "orientation": 2,
+      "phase": 0.746152043849824,
+      "offset": [
+        0.70622456224758,
+        0.1953183505699736
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.55622456224758,
+        1.6953183505699736
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 0.7327362352109804,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000201,
+      "orientation": 3,
+      "phase": 0.309663719297655,
+      "offset": [
+        0.010232289793118188,
+        0.7704495683492059
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5102322897931182,
+        1.620449568349206
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 0.7705175125354958,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000300,
+      "orientation": 3,
+      "phase": 0.47932512054084386,
+      "offset": [
+        -1.1520451394013098,
+        -0.663120158088542
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.3479548605986903,
+        0.18687984191145807
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 1.3292615797056486,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000301,
+      "orientation": 0,
+      "phase": 0.4082384939445707,
+      "offset": [
+        -2.0085231464634234,
+        -1.198535580933922
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.14147685353657638,
+        0.3014644190660779
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 2.3389426604010506,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000400,
+      "orientation": 0,
+      "phase": 0.6866869665800546,
+      "offset": [
+        0.7255757794772895,
+        -1.2857810469157642
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8755757794772894,
+        0.21421895308423577
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 1.4763783771011667,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000401,
+      "orientation": 1,
+      "phase": 0.8396636181041578,
+      "offset": [
+        1.2888331847800725,
+        -1.949502057884966
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7888331847800725,
+        0.20049794211503397
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.3370171697888877,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000500,
+      "orientation": 1,
+      "phase": 0.26334751268401124,
+      "offset": [
+        -1.248934310148728,
+        0.6312883843084007
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.25106568985127203,
+        2.7812883843084006
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 1.3994148545836542,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000501,
+      "orientation": 2,
+      "phase": 0.9070231949413552,
+      "offset": [
+        -0.6810678751785262,
+        1.2335897902094777
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.16893212482147385,
+        2.7335897902094777
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.4091122102619278,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000600,
+      "orientation": 2,
+      "phase": 0.512296035140374,
+      "offset": [
+        1.7850746277725236,
+        1.1817192232873142
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6350746277725237,
+        2.681719223287314
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 2.1407829757833903,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000601,
+      "orientation": 3,
+      "phase": 0.26349375760589433,
+      "offset": [
+        1.2731539732812367,
+        2.027016122327935
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.7731539732812367,
+        2.877016122327935
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 2.3936823932717513,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010000,
+      "orientation": 1,
+      "phase": 36.309302467036645,
+      "offset": [
+        0.011468002696086721,
+        0.1876486497560741
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.17146800269608686,
+        1.694713173364987
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.5070645236089129
+      ],
+      "start_distance": 0.1879987522328678,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010001,
+      "orientation": 2,
+      "phase": 31.387259852161414,
+      "offset": [
+        -0.2370963875356643,
+        0.049830036926683474
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.4190918443266337,
+        0.20983003692668362
+      ],
+      "evader_start": [
+        0.656188231862298,
+        0.16000000000000014
+      ],
+      "start_distance": 0.242276143197337,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010100,
+      "orientation": 2,
+      "phase": 24.298919462725365,
+      "offset": [
+        2.60950563135993,
+        -0.318618967727453
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.76950563135993,
+        0.6703876951118063
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        0.9890066628392593
+      ],
+      "start_distance": 2.6288852555208444,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010101,
+      "orientation": 3,
+      "phase": 2.7489242274399976,
+      "offset": [
+        2.5503702380170656,
+        0.42478112346538355
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.710370238017066,
+        2.517464004800584
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        2.0926828813352003
+      ],
+      "start_distance": 2.5855033076396823,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010200,
+      "orientation": 3,
+      "phase": 20.520215298136645,
+      "offset": [
+        0.013040587700471562,
+        1.5307450666316758
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.38165421688113,
+        1.690745066631676
+      ],
+      "evader_start": [
+        1.3686136291806585,
+        0.16000000000000014
+      ],
+      "start_distance": 1.5308006127333458,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010201,
+      "orientation": 0,
+      "phase": 56.95605352299371,
+      "offset": [
+        1.4400382639750229,
+        0.9474837364619346
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6000382639750228,
+        1.5044235520607172
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        0.5569398155987826
+      ],
+      "start_distance": 1.7237852628944437,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010300,
+      "orientation": 0,
+      "phase": 7.810663849151844,
+      "offset": [
+        -1.5394252412683682,
+        0.15582530506185405
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2283876130874455,
+        0.31582530506185397
+      ],
+      "evader_start": [
+        1.7678128543558138,
+        0.15999999999999992
+      ],
+      "start_distance": 1.5472916981460845,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010301,
+      "orientation": 1,
+      "phase": 13.687052284651848,
+      "offset": [
+        -2.6434661368175885,
+        -2.4265157892944687
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.12357531207816912,
+        0.3219884240248768
+      ],
+      "evader_start": [
+        2.7670414488957578,
+        2.7485042133193454
+      ],
+      "start_distance": 3.588299331465627,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010400,
+      "orientation": 1,
+      "phase": 15.978885500474439,
+      "offset": [
+        0.4347360296933971,
+        -2.468923252223843
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.838148466115314,
+        0.3710767477761569
+      ],
+      "evader_start": [
+        2.4034124364219167,
+        2.84
+      ],
+      "start_distance": 2.5069059497486412,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010401,
+      "orientation": 2,
+      "phase": 24.045471569109182,
+      "offset": [
+        2.6883217404957445,
+        -0.6579038735071328
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8483217404957446,
+        0.37418893124687735
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.03209280475401
+      ],
+      "start_distance": 2.76765447395403,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010500,
+      "orientation": 2,
+      "phase": 41.216195153284325,
+      "offset": [
+        -1.996449428682971,
+        2.6070213750862496
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3306578043702219,
+        2.76702137508625
+      ],
+      "evader_start": [
+        2.327107233053193,
+        0.16000000000000014
+      ],
+      "start_distance": 3.2836520478645665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010501,
+      "orientation": 3,
+      "phase": 47.10697111217448,
+      "offset": [
+        -2.043991013090892,
+        -0.10854681261331667
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.1872928123471609,
+        2.731453187386683
+      ],
+      "evader_start": [
+        2.231283825438053,
+        2.84
+      ],
+      "start_distance": 2.0468711908971806,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010600,
+      "orientation": 3,
+      "phase": 14.945590191173205,
+      "offset": [
+        2.2233190509162055,
+        2.68969256726489
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.644261157575909,
+        2.8503418974940273
+      ],
+      "evader_start": [
+        0.42094210665970344,
+        0.1606493302291372
+      ],
+      "start_distance": 3.4896409139862703,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010601,
+      "orientation": 0,
+      "phase": 53.211163892499236,
+      "offset": [
+        2.470844774129665,
+        1.5140192139842132
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.630844774129665,
+        2.707590266767056
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        1.193571052782843
+      ],
+      "start_distance": 2.89781436226637,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020000,
+      "orientation": 2,
+      "phase": 13.650988458018633,
+      "offset": [
+        -0.11111643909032054,
+        -0.15259585967499123
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        2.1035829652426985,
+        0.8872902832787035
+      ],
+      "evader_start": [
+        2.214699404333019,
+        1.0398861429536947
+      ],
+      "start_distance": 0.1887653554709193,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020001,
+      "orientation": 3,
+      "phase": 23.13343622995662,
+      "offset": [
+        0.07354314497692038,
+        0.1796835024032606
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.7773918228154632,
+        1.9774133669122875
+      ],
+      "evader_start": [
+        0.7038486778385428,
+        1.797729864509027
+      ],
+      "start_distance": 0.19415137189574244,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020100,
+      "orientation": 3,
+      "phase": 8.656967166708922,
+      "offset": [
+        -2.048783842869925,
+        0.15275090642961464
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.2997496432874731,
+        1.7026600525811202
+      ],
+      "evader_start": [
+        2.3485334861573985,
+        1.5499091461515055
+      ],
+      "start_distance": 2.0544702660831886,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020101,
+      "orientation": 0,
+      "phase": 2.055255909067478,
+      "offset": [
+        -1.944185003949085,
+        0.6620879399634536
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.3429947901743938,
+        2.4827871319233292
+      ],
+      "evader_start": [
+        2.287179794123479,
+        1.8206991919598756
+      ],
+      "start_distance": 2.0538295376748175,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020200,
+      "orientation": 0,
+      "phase": 9.695029910969879,
+      "offset": [
+        0.21762945672669143,
+        -0.8429037403168793
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5039196786154059,
+        1.4797919085956608
+      ],
+      "evader_start": [
+        1.2862902218887144,
+        2.32269564891254
+      ],
+      "start_distance": 0.8705454013865905,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020201,
+      "orientation": 1,
+      "phase": 1.5594008233531162,
+      "offset": [
+        0.06214524786137443,
+        -0.8664302180150705
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.316208689713461,
+        1.447212952770722
+      ],
+      "evader_start": [
+        1.2540634418520866,
+        2.3136431707857925
+      ],
+      "start_distance": 0.8686560622717108,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020300,
+      "orientation": 1,
+      "phase": 6.401459684021302,
+      "offset": [
+        -0.34161394407855306,
+        -1.5612946998665023
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.36462860610258097,
+        0.242759753902968
+      ],
+      "evader_start": [
+        0.706242550181134,
+        1.8040544537694703
+      ],
+      "start_distance": 1.5982306550120156,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020301,
+      "orientation": 2,
+      "phase": 20.932414105019355,
+      "offset": [
+        -1.905386098323853,
+        -1.9078578881738617
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.18765155807944034,
+        0.2010808099622395
+      ],
+      "evader_start": [
+        2.0930376564032933,
+        2.108938698136101
+      ],
+      "start_distance": 2.6963712476498896,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020400,
+      "orientation": 2,
+      "phase": 1.1934514856294365,
+      "offset": [
+        2.0003464812291916,
+        -1.1335095278177931
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.6717051083983216,
+        0.17714033293490827
+      ],
+      "evader_start": [
+        0.6713586271691301,
+        1.3106498607527013
+      ],
+      "start_distance": 2.2991802657946865,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020401,
+      "orientation": 3,
+      "phase": 26.559682154965547,
+      "offset": [
+        2.0717984394309834,
+        -1.0290010051318161
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.756585030059761,
+        0.23031850712281662
+      ],
+      "evader_start": [
+        0.6847865906287778,
+        1.2593195122546328
+      ],
+      "start_distance": 2.3132643260533254,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020500,
+      "orientation": 3,
+      "phase": 19.939391416074724,
+      "offset": [
+        -0.7641844603421739,
+        0.428827744039598
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.2476913422865468,
+        2.6246975364150424
+      ],
+      "evader_start": [
+        1.0118758026287207,
+        2.1958697923754444
+      ],
+      "start_distance": 0.8762825591591735,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020501,
+      "orientation": 0,
+      "phase": 12.485083015919082,
+      "offset": [
+        -0.5402013823654337,
+        0.6133746113923619
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3624119101683496,
+        2.718047350766871
+      ],
+      "evader_start": [
+        0.9026132925337833,
+        2.104672739374509
+      ],
+      "start_distance": 0.8173407780175026,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020600,
+      "orientation": 0,
+      "phase": 2.0660434178008655,
+      "offset": [
+        0.4053066015214508,
+        1.0080200472316814
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6918335646721827,
+        2.830317016247661
+      ],
+      "evader_start": [
+        2.286526963150732,
+        1.8222969690159796
+      ],
+      "start_distance": 1.0864519579152265,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020601,
+      "orientation": 1,
+      "phase": 23.429213774830913,
+      "offset": [
+        0.37577361089903816,
+        1.5584590456414547
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.687259077997685,
+        2.8054939557818237
+      ],
+      "evader_start": [
+        2.3114854670986467,
+        1.247034910140369
+      ],
+      "start_distance": 1.6031220800643273,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030000,
+      "orientation": 3,
+      "phase": 41.36880760807158,
+      "offset": [
+        -0.07043438527978085,
+        -0.1472299260155192
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.516374333151649,
+        1.4768995403846925
+      ],
+      "evader_start": [
+        1.58680871843143,
+        1.6241294664002117
+      ],
+      "start_distance": 0.16321045844024784,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030001,
+      "orientation": 0,
+      "phase": 40.108502846704425,
+      "offset": [
+        0.15026849526460873,
+        -0.1578464401605788
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.7062790173280633,
+        1.2993844314918388
+      ],
+      "evader_start": [
+        1.5560105220634546,
+        1.4572308716524176
+      ],
+      "start_distance": 0.21793604415162013,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030100,
+      "orientation": 0,
+      "phase": 8.093333436028312,
+      "offset": [
+        1.929604673486644,
+        -1.1872770852155075
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7058571487461616,
+        0.4266173874807464
+      ],
+      "evader_start": [
+        0.7762524752595173,
+        1.6138944726962539
+      ],
+      "start_distance": 2.265612736771077,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030101,
+      "orientation": 1,
+      "phase": 28.148626345026546,
+      "offset": [
+        -0.4237973446016241,
+        -2.5584073906387146
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.9709853002695885,
+        0.16062382910985942
+      ],
+      "evader_start": [
+        1.3947826448712126,
+        2.719031219748574
+      ],
+      "start_distance": 2.593270631030665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030200,
+      "orientation": 1,
+      "phase": 43.77606638784709,
+      "offset": [
+        -0.1502367851514188,
+        0.44386677038999167
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.338727837997605,
+        1.4862783321362723
+      ],
+      "evader_start": [
+        1.488964623149024,
+        1.0424115617462806
+      ],
+      "start_distance": 0.46860303186073726,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030201,
+      "orientation": 2,
+      "phase": 50.18719392300022,
+      "offset": [
+        -0.9445354130051538,
+        0.1345812701925373
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6663946787968067,
+        1.5870203071883762
+      ],
+      "evader_start": [
+        2.6109300918019605,
+        1.4524390369958389
+      ],
+      "start_distance": 0.9540750833699899,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030300,
+      "orientation": 2,
+      "phase": 11.194227682373528,
+      "offset": [
+        -1.5873403699084805,
+        -1.2850667058385283
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.23871028608301578,
+        0.3156028130149953
+      ],
+      "evader_start": [
+        1.8260506559914962,
+        1.6006695188535236
+      ],
+      "start_distance": 2.042313856486284,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030301,
+      "orientation": 3,
+      "phase": 43.546463965094574,
+      "offset": [
+        -1.2767254502066838,
+        -1.5487635601039496
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2594030311356965,
+        0.3781637900254922
+      ],
+      "evader_start": [
+        1.5361284813423803,
+        1.9269273501294417
+      ],
+      "start_distance": 2.0071612890625707,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030400,
+      "orientation": 3,
+      "phase": 36.92932910100902,
+      "offset": [
+        1.2489082827674323,
+        -0.8357542179889299
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7706442849489035,
+        0.16779721728190317
+      ],
+      "evader_start": [
+        1.5217360021814712,
+        1.003551435270833
+      ],
+      "start_distance": 1.5027498167197972,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030401,
+      "orientation": 0,
+      "phase": 38.60115086324725,
+      "offset": [
+        1.0971289655449872,
+        -1.1621289517716455
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8666809714040156,
+        0.22018579352460582
+      ],
+      "evader_start": [
+        1.7695520058590284,
+        1.3823147452962514
+      ],
+      "start_distance": 1.5981976309529675,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030500,
+      "orientation": 0,
+      "phase": 19.61178265310879,
+      "offset": [
+        -2.159307096301524,
+        1.4311913675088082
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.14350962137477957,
+        2.864021804588791
+      ],
+      "evader_start": [
+        2.3028167176763037,
+        1.4328304370799827
+      ],
+      "start_distance": 2.590543546549614,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030501,
+      "orientation": 1,
+      "phase": 37.69723448230614,
+      "offset": [
+        -1.2387520330202404,
+        0.9622584678570576
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3221871654635757,
+        2.8563095223031385
+      ],
+      "evader_start": [
+        1.5609391984838161,
+        1.894051054446081
+      ],
+      "start_distance": 1.5685815115174573,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030600,
+      "orientation": 1,
+      "phase": 16.602077657903,
+      "offset": [
+        1.3923853990323964,
+        0.8841352739298085
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8622265499902952,
+        2.818518069505379
+      ],
+      "evader_start": [
+        1.4698411509578988,
+        1.9343827955755704
+      ],
+      "start_distance": 1.6493732997855712,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030601,
+      "orientation": 2,
+      "phase": 12.22229835023075,
+      "offset": [
+        1.1639489443586928,
+        1.0245100288421363
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8461369160270484,
+        2.6358847871653843
+      ],
+      "evader_start": [
+        1.6821879716683557,
+        1.611374758323248
+      ],
+      "start_distance": 1.5506121192199647,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.2
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000000,
+      "orientation": 0,
+      "phase": 0.01812130863200201,
+      "offset": [
+        -0.19777393950316613,
+        0.0029497798434934275
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.9522260604968338,
+        1.5029497798434934
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 0.19779593612540955,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000001,
+      "orientation": 1,
+      "phase": 0.391096710340163,
+      "offset": [
+        0.05591742448824388,
+        -0.30538724829772024
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.5559174244882439,
+        1.8446127517022797
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 0.31046437764138396,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000100,
+      "orientation": 1,
+      "phase": 0.9611158984098676,
+      "offset": [
+        1.0226464446598635,
+        -2.004460115073187
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.5226464446598635,
+        0.14553988492681313
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.2502591192337547,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000101,
+      "orientation": 2,
+      "phase": 0.38261686452254495,
+      "offset": [
+        1.8842843626270143,
+        -0.04711228548330837
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7342843626270144,
+        1.4528877145166916
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.8848732388901261,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000200,
+      "orientation": 2,
+      "phase": 0.746152043849824,
+      "offset": [
+        0.70622456224758,
+        0.1953183505699736
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.55622456224758,
+        1.6953183505699736
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 0.7327362352109804,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000201,
+      "orientation": 3,
+      "phase": 0.309663719297655,
+      "offset": [
+        0.010232289793118188,
+        0.7704495683492059
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5102322897931182,
+        1.620449568349206
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 0.7705175125354958,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000300,
+      "orientation": 3,
+      "phase": 0.47932512054084386,
+      "offset": [
+        -1.1520451394013098,
+        -0.663120158088542
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.3479548605986903,
+        0.18687984191145807
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 1.3292615797056486,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000301,
+      "orientation": 0,
+      "phase": 0.4082384939445707,
+      "offset": [
+        -2.0085231464634234,
+        -1.198535580933922
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.14147685353657638,
+        0.3014644190660779
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 2.3389426604010506,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000400,
+      "orientation": 0,
+      "phase": 0.6866869665800546,
+      "offset": [
+        0.7255757794772895,
+        -1.2857810469157642
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8755757794772894,
+        0.21421895308423577
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 1.4763783771011667,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000401,
+      "orientation": 1,
+      "phase": 0.8396636181041578,
+      "offset": [
+        1.2888331847800725,
+        -1.949502057884966
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7888331847800725,
+        0.20049794211503397
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.3370171697888877,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000500,
+      "orientation": 1,
+      "phase": 0.26334751268401124,
+      "offset": [
+        -1.248934310148728,
+        0.6312883843084007
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.25106568985127203,
+        2.7812883843084006
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 1.3994148545836542,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000501,
+      "orientation": 2,
+      "phase": 0.9070231949413552,
+      "offset": [
+        -0.6810678751785262,
+        1.2335897902094777
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.16893212482147385,
+        2.7335897902094777
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.4091122102619278,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000600,
+      "orientation": 2,
+      "phase": 0.512296035140374,
+      "offset": [
+        1.7850746277725236,
+        1.1817192232873142
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6350746277725237,
+        2.681719223287314
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 2.1407829757833903,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000601,
+      "orientation": 3,
+      "phase": 0.26349375760589433,
+      "offset": [
+        1.2731539732812367,
+        2.027016122327935
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.7731539732812367,
+        2.877016122327935
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 2.3936823932717513,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010000,
+      "orientation": 1,
+      "phase": 36.309302467036645,
+      "offset": [
+        0.011468002696086721,
+        0.1876486497560741
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.17146800269608686,
+        1.694713173364987
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.5070645236089129
+      ],
+      "start_distance": 0.1879987522328678,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010001,
+      "orientation": 2,
+      "phase": 31.387259852161414,
+      "offset": [
+        -0.2370963875356643,
+        0.049830036926683474
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.4190918443266337,
+        0.20983003692668362
+      ],
+      "evader_start": [
+        0.656188231862298,
+        0.16000000000000014
+      ],
+      "start_distance": 0.242276143197337,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010100,
+      "orientation": 2,
+      "phase": 24.298919462725365,
+      "offset": [
+        2.60950563135993,
+        -0.318618967727453
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.76950563135993,
+        0.6703876951118063
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        0.9890066628392593
+      ],
+      "start_distance": 2.6288852555208444,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010101,
+      "orientation": 3,
+      "phase": 2.7489242274399976,
+      "offset": [
+        2.5503702380170656,
+        0.42478112346538355
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.710370238017066,
+        2.517464004800584
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        2.0926828813352003
+      ],
+      "start_distance": 2.5855033076396823,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010200,
+      "orientation": 3,
+      "phase": 20.520215298136645,
+      "offset": [
+        0.013040587700471562,
+        1.5307450666316758
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.38165421688113,
+        1.690745066631676
+      ],
+      "evader_start": [
+        1.3686136291806585,
+        0.16000000000000014
+      ],
+      "start_distance": 1.5308006127333458,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010201,
+      "orientation": 0,
+      "phase": 56.95605352299371,
+      "offset": [
+        1.4400382639750229,
+        0.9474837364619346
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6000382639750228,
+        1.5044235520607172
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        0.5569398155987826
+      ],
+      "start_distance": 1.7237852628944437,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010300,
+      "orientation": 0,
+      "phase": 7.810663849151844,
+      "offset": [
+        -1.5394252412683682,
+        0.15582530506185405
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2283876130874455,
+        0.31582530506185397
+      ],
+      "evader_start": [
+        1.7678128543558138,
+        0.15999999999999992
+      ],
+      "start_distance": 1.5472916981460845,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010301,
+      "orientation": 1,
+      "phase": 13.687052284651848,
+      "offset": [
+        -2.6434661368175885,
+        -2.4265157892944687
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.12357531207816912,
+        0.3219884240248768
+      ],
+      "evader_start": [
+        2.7670414488957578,
+        2.7485042133193454
+      ],
+      "start_distance": 3.588299331465627,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010400,
+      "orientation": 1,
+      "phase": 15.978885500474439,
+      "offset": [
+        0.4347360296933971,
+        -2.468923252223843
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.838148466115314,
+        0.3710767477761569
+      ],
+      "evader_start": [
+        2.4034124364219167,
+        2.84
+      ],
+      "start_distance": 2.5069059497486412,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010401,
+      "orientation": 2,
+      "phase": 24.045471569109182,
+      "offset": [
+        2.6883217404957445,
+        -0.6579038735071328
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8483217404957446,
+        0.37418893124687735
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.03209280475401
+      ],
+      "start_distance": 2.76765447395403,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010500,
+      "orientation": 2,
+      "phase": 41.216195153284325,
+      "offset": [
+        -1.996449428682971,
+        2.6070213750862496
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3306578043702219,
+        2.76702137508625
+      ],
+      "evader_start": [
+        2.327107233053193,
+        0.16000000000000014
+      ],
+      "start_distance": 3.2836520478645665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010501,
+      "orientation": 3,
+      "phase": 47.10697111217448,
+      "offset": [
+        -2.043991013090892,
+        -0.10854681261331667
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.1872928123471609,
+        2.731453187386683
+      ],
+      "evader_start": [
+        2.231283825438053,
+        2.84
+      ],
+      "start_distance": 2.0468711908971806,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010600,
+      "orientation": 3,
+      "phase": 14.945590191173205,
+      "offset": [
+        2.2233190509162055,
+        2.68969256726489
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.644261157575909,
+        2.8503418974940273
+      ],
+      "evader_start": [
+        0.42094210665970344,
+        0.1606493302291372
+      ],
+      "start_distance": 3.4896409139862703,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010601,
+      "orientation": 0,
+      "phase": 53.211163892499236,
+      "offset": [
+        2.470844774129665,
+        1.5140192139842132
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.630844774129665,
+        2.707590266767056
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        1.193571052782843
+      ],
+      "start_distance": 2.89781436226637,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020000,
+      "orientation": 2,
+      "phase": 13.650988458018633,
+      "offset": [
+        -0.11111643909032054,
+        -0.15259585967499123
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        2.1035829652426985,
+        0.8872902832787035
+      ],
+      "evader_start": [
+        2.214699404333019,
+        1.0398861429536947
+      ],
+      "start_distance": 0.1887653554709193,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020001,
+      "orientation": 3,
+      "phase": 23.13343622995662,
+      "offset": [
+        0.07354314497692038,
+        0.1796835024032606
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.7773918228154632,
+        1.9774133669122875
+      ],
+      "evader_start": [
+        0.7038486778385428,
+        1.797729864509027
+      ],
+      "start_distance": 0.19415137189574244,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020100,
+      "orientation": 3,
+      "phase": 8.656967166708922,
+      "offset": [
+        -2.048783842869925,
+        0.15275090642961464
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.2997496432874731,
+        1.7026600525811202
+      ],
+      "evader_start": [
+        2.3485334861573985,
+        1.5499091461515055
+      ],
+      "start_distance": 2.0544702660831886,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020101,
+      "orientation": 0,
+      "phase": 2.055255909067478,
+      "offset": [
+        -1.944185003949085,
+        0.6620879399634536
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.3429947901743938,
+        2.4827871319233292
+      ],
+      "evader_start": [
+        2.287179794123479,
+        1.8206991919598756
+      ],
+      "start_distance": 2.0538295376748175,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020200,
+      "orientation": 0,
+      "phase": 9.695029910969879,
+      "offset": [
+        0.21762945672669143,
+        -0.8429037403168793
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5039196786154059,
+        1.4797919085956608
+      ],
+      "evader_start": [
+        1.2862902218887144,
+        2.32269564891254
+      ],
+      "start_distance": 0.8705454013865905,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020201,
+      "orientation": 1,
+      "phase": 1.5594008233531162,
+      "offset": [
+        0.06214524786137443,
+        -0.8664302180150705
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.316208689713461,
+        1.447212952770722
+      ],
+      "evader_start": [
+        1.2540634418520866,
+        2.3136431707857925
+      ],
+      "start_distance": 0.8686560622717108,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020300,
+      "orientation": 1,
+      "phase": 6.401459684021302,
+      "offset": [
+        -0.34161394407855306,
+        -1.5612946998665023
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.36462860610258097,
+        0.242759753902968
+      ],
+      "evader_start": [
+        0.706242550181134,
+        1.8040544537694703
+      ],
+      "start_distance": 1.5982306550120156,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020301,
+      "orientation": 2,
+      "phase": 20.932414105019355,
+      "offset": [
+        -1.905386098323853,
+        -1.9078578881738617
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.18765155807944034,
+        0.2010808099622395
+      ],
+      "evader_start": [
+        2.0930376564032933,
+        2.108938698136101
+      ],
+      "start_distance": 2.6963712476498896,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020400,
+      "orientation": 2,
+      "phase": 1.1934514856294365,
+      "offset": [
+        2.0003464812291916,
+        -1.1335095278177931
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.6717051083983216,
+        0.17714033293490827
+      ],
+      "evader_start": [
+        0.6713586271691301,
+        1.3106498607527013
+      ],
+      "start_distance": 2.2991802657946865,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020401,
+      "orientation": 3,
+      "phase": 26.559682154965547,
+      "offset": [
+        2.0717984394309834,
+        -1.0290010051318161
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.756585030059761,
+        0.23031850712281662
+      ],
+      "evader_start": [
+        0.6847865906287778,
+        1.2593195122546328
+      ],
+      "start_distance": 2.3132643260533254,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020500,
+      "orientation": 3,
+      "phase": 19.939391416074724,
+      "offset": [
+        -0.7641844603421739,
+        0.428827744039598
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.2476913422865468,
+        2.6246975364150424
+      ],
+      "evader_start": [
+        1.0118758026287207,
+        2.1958697923754444
+      ],
+      "start_distance": 0.8762825591591735,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020501,
+      "orientation": 0,
+      "phase": 12.485083015919082,
+      "offset": [
+        -0.5402013823654337,
+        0.6133746113923619
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3624119101683496,
+        2.718047350766871
+      ],
+      "evader_start": [
+        0.9026132925337833,
+        2.104672739374509
+      ],
+      "start_distance": 0.8173407780175026,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020600,
+      "orientation": 0,
+      "phase": 2.0660434178008655,
+      "offset": [
+        0.4053066015214508,
+        1.0080200472316814
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6918335646721827,
+        2.830317016247661
+      ],
+      "evader_start": [
+        2.286526963150732,
+        1.8222969690159796
+      ],
+      "start_distance": 1.0864519579152265,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020601,
+      "orientation": 1,
+      "phase": 23.429213774830913,
+      "offset": [
+        0.37577361089903816,
+        1.5584590456414547
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.687259077997685,
+        2.8054939557818237
+      ],
+      "evader_start": [
+        2.3114854670986467,
+        1.247034910140369
+      ],
+      "start_distance": 1.6031220800643273,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030000,
+      "orientation": 3,
+      "phase": 41.36880760807158,
+      "offset": [
+        -0.07043438527978085,
+        -0.1472299260155192
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.516374333151649,
+        1.4768995403846925
+      ],
+      "evader_start": [
+        1.58680871843143,
+        1.6241294664002117
+      ],
+      "start_distance": 0.16321045844024784,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030001,
+      "orientation": 0,
+      "phase": 40.108502846704425,
+      "offset": [
+        0.15026849526460873,
+        -0.1578464401605788
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.7062790173280633,
+        1.2993844314918388
+      ],
+      "evader_start": [
+        1.5560105220634546,
+        1.4572308716524176
+      ],
+      "start_distance": 0.21793604415162013,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030100,
+      "orientation": 0,
+      "phase": 8.093333436028312,
+      "offset": [
+        1.929604673486644,
+        -1.1872770852155075
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7058571487461616,
+        0.4266173874807464
+      ],
+      "evader_start": [
+        0.7762524752595173,
+        1.6138944726962539
+      ],
+      "start_distance": 2.265612736771077,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030101,
+      "orientation": 1,
+      "phase": 28.148626345026546,
+      "offset": [
+        -0.4237973446016241,
+        -2.5584073906387146
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.9709853002695885,
+        0.16062382910985942
+      ],
+      "evader_start": [
+        1.3947826448712126,
+        2.719031219748574
+      ],
+      "start_distance": 2.593270631030665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030200,
+      "orientation": 1,
+      "phase": 43.77606638784709,
+      "offset": [
+        -0.1502367851514188,
+        0.44386677038999167
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.338727837997605,
+        1.4862783321362723
+      ],
+      "evader_start": [
+        1.488964623149024,
+        1.0424115617462806
+      ],
+      "start_distance": 0.46860303186073726,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030201,
+      "orientation": 2,
+      "phase": 50.18719392300022,
+      "offset": [
+        -0.9445354130051538,
+        0.1345812701925373
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6663946787968067,
+        1.5870203071883762
+      ],
+      "evader_start": [
+        2.6109300918019605,
+        1.4524390369958389
+      ],
+      "start_distance": 0.9540750833699899,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030300,
+      "orientation": 2,
+      "phase": 11.194227682373528,
+      "offset": [
+        -1.5873403699084805,
+        -1.2850667058385283
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.23871028608301578,
+        0.3156028130149953
+      ],
+      "evader_start": [
+        1.8260506559914962,
+        1.6006695188535236
+      ],
+      "start_distance": 2.042313856486284,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030301,
+      "orientation": 3,
+      "phase": 43.546463965094574,
+      "offset": [
+        -1.2767254502066838,
+        -1.5487635601039496
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2594030311356965,
+        0.3781637900254922
+      ],
+      "evader_start": [
+        1.5361284813423803,
+        1.9269273501294417
+      ],
+      "start_distance": 2.0071612890625707,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030400,
+      "orientation": 3,
+      "phase": 36.92932910100902,
+      "offset": [
+        1.2489082827674323,
+        -0.8357542179889299
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7706442849489035,
+        0.16779721728190317
+      ],
+      "evader_start": [
+        1.5217360021814712,
+        1.003551435270833
+      ],
+      "start_distance": 1.5027498167197972,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030401,
+      "orientation": 0,
+      "phase": 38.60115086324725,
+      "offset": [
+        1.0971289655449872,
+        -1.1621289517716455
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8666809714040156,
+        0.22018579352460582
+      ],
+      "evader_start": [
+        1.7695520058590284,
+        1.3823147452962514
+      ],
+      "start_distance": 1.5981976309529675,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030500,
+      "orientation": 0,
+      "phase": 19.61178265310879,
+      "offset": [
+        -2.159307096301524,
+        1.4311913675088082
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.14350962137477957,
+        2.864021804588791
+      ],
+      "evader_start": [
+        2.3028167176763037,
+        1.4328304370799827
+      ],
+      "start_distance": 2.590543546549614,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030501,
+      "orientation": 1,
+      "phase": 37.69723448230614,
+      "offset": [
+        -1.2387520330202404,
+        0.9622584678570576
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3221871654635757,
+        2.8563095223031385
+      ],
+      "evader_start": [
+        1.5609391984838161,
+        1.894051054446081
+      ],
+      "start_distance": 1.5685815115174573,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030600,
+      "orientation": 1,
+      "phase": 16.602077657903,
+      "offset": [
+        1.3923853990323964,
+        0.8841352739298085
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8622265499902952,
+        2.818518069505379
+      ],
+      "evader_start": [
+        1.4698411509578988,
+        1.9343827955755704
+      ],
+      "start_distance": 1.6493732997855712,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030601,
+      "orientation": 2,
+      "phase": 12.22229835023075,
+      "offset": [
+        1.1639489443586928,
+        1.0245100288421363
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8461369160270484,
+        2.6358847871653843
+      ],
+      "evader_start": [
+        1.6821879716683557,
+        1.611374758323248
+      ],
+      "start_distance": 1.5506121192199647,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000000,
+      "orientation": 0,
+      "phase": 0.01812130863200201,
+      "offset": [
+        -0.19777393950316613,
+        0.0029497798434934275
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.9522260604968338,
+        1.5029497798434934
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 0.19779593612540955,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000001,
+      "orientation": 1,
+      "phase": 0.391096710340163,
+      "offset": [
+        0.05591742448824388,
+        -0.30538724829772024
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.5559174244882439,
+        1.8446127517022797
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 0.31046437764138396,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000100,
+      "orientation": 1,
+      "phase": 0.9611158984098676,
+      "offset": [
+        1.0226464446598635,
+        -2.004460115073187
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.5226464446598635,
+        0.14553988492681313
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.2502591192337547,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000101,
+      "orientation": 2,
+      "phase": 0.38261686452254495,
+      "offset": [
+        1.8842843626270143,
+        -0.04711228548330837
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7342843626270144,
+        1.4528877145166916
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.8848732388901261,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000200,
+      "orientation": 2,
+      "phase": 0.746152043849824,
+      "offset": [
+        0.70622456224758,
+        0.1953183505699736
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.55622456224758,
+        1.6953183505699736
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 0.7327362352109804,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000201,
+      "orientation": 3,
+      "phase": 0.309663719297655,
+      "offset": [
+        0.010232289793118188,
+        0.7704495683492059
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5102322897931182,
+        1.620449568349206
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 0.7705175125354958,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000300,
+      "orientation": 3,
+      "phase": 0.47932512054084386,
+      "offset": [
+        -1.1520451394013098,
+        -0.663120158088542
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.3479548605986903,
+        0.18687984191145807
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 1.3292615797056486,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000301,
+      "orientation": 0,
+      "phase": 0.4082384939445707,
+      "offset": [
+        -2.0085231464634234,
+        -1.198535580933922
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.14147685353657638,
+        0.3014644190660779
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 2.3389426604010506,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000400,
+      "orientation": 0,
+      "phase": 0.6866869665800546,
+      "offset": [
+        0.7255757794772895,
+        -1.2857810469157642
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8755757794772894,
+        0.21421895308423577
+      ],
+      "evader_start": [
+        2.15,
+        1.5
+      ],
+      "start_distance": 1.4763783771011667,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000401,
+      "orientation": 1,
+      "phase": 0.8396636181041578,
+      "offset": [
+        1.2888331847800725,
+        -1.949502057884966
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7888331847800725,
+        0.20049794211503397
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.3370171697888877,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000500,
+      "orientation": 1,
+      "phase": 0.26334751268401124,
+      "offset": [
+        -1.248934310148728,
+        0.6312883843084007
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.25106568985127203,
+        2.7812883843084006
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 1.3994148545836542,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000501,
+      "orientation": 2,
+      "phase": 0.9070231949413552,
+      "offset": [
+        -0.6810678751785262,
+        1.2335897902094777
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.16893212482147385,
+        2.7335897902094777
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 1.4091122102619278,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000600,
+      "orientation": 2,
+      "phase": 0.512296035140374,
+      "offset": [
+        1.7850746277725236,
+        1.1817192232873142
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6350746277725237,
+        2.681719223287314
+      ],
+      "evader_start": [
+        0.8500000000000001,
+        1.5
+      ],
+      "start_distance": 2.1407829757833903,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "smooth-away",
+      "seed": 111000601,
+      "orientation": 3,
+      "phase": 0.26349375760589433,
+      "offset": [
+        1.2731539732812367,
+        2.027016122327935
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.7731539732812367,
+        2.877016122327935
+      ],
+      "evader_start": [
+        1.5,
+        0.8500000000000001
+      ],
+      "start_distance": 2.3936823932717513,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010000,
+      "orientation": 1,
+      "phase": 36.309302467036645,
+      "offset": [
+        0.011468002696086721,
+        0.1876486497560741
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.17146800269608686,
+        1.694713173364987
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.5070645236089129
+      ],
+      "start_distance": 0.1879987522328678,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010001,
+      "orientation": 2,
+      "phase": 31.387259852161414,
+      "offset": [
+        -0.2370963875356643,
+        0.049830036926683474
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.4190918443266337,
+        0.20983003692668362
+      ],
+      "evader_start": [
+        0.656188231862298,
+        0.16000000000000014
+      ],
+      "start_distance": 0.242276143197337,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010100,
+      "orientation": 2,
+      "phase": 24.298919462725365,
+      "offset": [
+        2.60950563135993,
+        -0.318618967727453
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.76950563135993,
+        0.6703876951118063
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        0.9890066628392593
+      ],
+      "start_distance": 2.6288852555208444,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010101,
+      "orientation": 3,
+      "phase": 2.7489242274399976,
+      "offset": [
+        2.5503702380170656,
+        0.42478112346538355
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.710370238017066,
+        2.517464004800584
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        2.0926828813352003
+      ],
+      "start_distance": 2.5855033076396823,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010200,
+      "orientation": 3,
+      "phase": 20.520215298136645,
+      "offset": [
+        0.013040587700471562,
+        1.5307450666316758
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.38165421688113,
+        1.690745066631676
+      ],
+      "evader_start": [
+        1.3686136291806585,
+        0.16000000000000014
+      ],
+      "start_distance": 1.5308006127333458,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010201,
+      "orientation": 0,
+      "phase": 56.95605352299371,
+      "offset": [
+        1.4400382639750229,
+        0.9474837364619346
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6000382639750228,
+        1.5044235520607172
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        0.5569398155987826
+      ],
+      "start_distance": 1.7237852628944437,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010300,
+      "orientation": 0,
+      "phase": 7.810663849151844,
+      "offset": [
+        -1.5394252412683682,
+        0.15582530506185405
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2283876130874455,
+        0.31582530506185397
+      ],
+      "evader_start": [
+        1.7678128543558138,
+        0.15999999999999992
+      ],
+      "start_distance": 1.5472916981460845,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010301,
+      "orientation": 1,
+      "phase": 13.687052284651848,
+      "offset": [
+        -2.6434661368175885,
+        -2.4265157892944687
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.12357531207816912,
+        0.3219884240248768
+      ],
+      "evader_start": [
+        2.7670414488957578,
+        2.7485042133193454
+      ],
+      "start_distance": 3.588299331465627,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010400,
+      "orientation": 1,
+      "phase": 15.978885500474439,
+      "offset": [
+        0.4347360296933971,
+        -2.468923252223843
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.838148466115314,
+        0.3710767477761569
+      ],
+      "evader_start": [
+        2.4034124364219167,
+        2.84
+      ],
+      "start_distance": 2.5069059497486412,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010401,
+      "orientation": 2,
+      "phase": 24.045471569109182,
+      "offset": [
+        2.6883217404957445,
+        -0.6579038735071328
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8483217404957446,
+        0.37418893124687735
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.03209280475401
+      ],
+      "start_distance": 2.76765447395403,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010500,
+      "orientation": 2,
+      "phase": 41.216195153284325,
+      "offset": [
+        -1.996449428682971,
+        2.6070213750862496
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3306578043702219,
+        2.76702137508625
+      ],
+      "evader_start": [
+        2.327107233053193,
+        0.16000000000000014
+      ],
+      "start_distance": 3.2836520478645665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010501,
+      "orientation": 3,
+      "phase": 47.10697111217448,
+      "offset": [
+        -2.043991013090892,
+        -0.10854681261331667
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.1872928123471609,
+        2.731453187386683
+      ],
+      "evader_start": [
+        2.231283825438053,
+        2.84
+      ],
+      "start_distance": 2.0468711908971806,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010600,
+      "orientation": 3,
+      "phase": 14.945590191173205,
+      "offset": [
+        2.2233190509162055,
+        2.68969256726489
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.644261157575909,
+        2.8503418974940273
+      ],
+      "evader_start": [
+        0.42094210665970344,
+        0.1606493302291372
+      ],
+      "start_distance": 3.4896409139862703,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "inner-perimeter",
+      "seed": 111010601,
+      "orientation": 0,
+      "phase": 53.211163892499236,
+      "offset": [
+        2.470844774129665,
+        1.5140192139842132
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.630844774129665,
+        2.707590266767056
+      ],
+      "evader_start": [
+        0.15999999999999992,
+        1.193571052782843
+      ],
+      "start_distance": 2.89781436226637,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020000,
+      "orientation": 2,
+      "phase": 13.650988458018633,
+      "offset": [
+        -0.11111643909032054,
+        -0.15259585967499123
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        2.1035829652426985,
+        0.8872902832787035
+      ],
+      "evader_start": [
+        2.214699404333019,
+        1.0398861429536947
+      ],
+      "start_distance": 0.1887653554709193,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020001,
+      "orientation": 3,
+      "phase": 23.13343622995662,
+      "offset": [
+        0.07354314497692038,
+        0.1796835024032606
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        0.7773918228154632,
+        1.9774133669122875
+      ],
+      "evader_start": [
+        0.7038486778385428,
+        1.797729864509027
+      ],
+      "start_distance": 0.19415137189574244,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020100,
+      "orientation": 3,
+      "phase": 8.656967166708922,
+      "offset": [
+        -2.048783842869925,
+        0.15275090642961464
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.2997496432874731,
+        1.7026600525811202
+      ],
+      "evader_start": [
+        2.3485334861573985,
+        1.5499091461515055
+      ],
+      "start_distance": 2.0544702660831886,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020101,
+      "orientation": 0,
+      "phase": 2.055255909067478,
+      "offset": [
+        -1.944185003949085,
+        0.6620879399634536
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.3429947901743938,
+        2.4827871319233292
+      ],
+      "evader_start": [
+        2.287179794123479,
+        1.8206991919598756
+      ],
+      "start_distance": 2.0538295376748175,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020200,
+      "orientation": 0,
+      "phase": 9.695029910969879,
+      "offset": [
+        0.21762945672669143,
+        -0.8429037403168793
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.5039196786154059,
+        1.4797919085956608
+      ],
+      "evader_start": [
+        1.2862902218887144,
+        2.32269564891254
+      ],
+      "start_distance": 0.8705454013865905,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020201,
+      "orientation": 1,
+      "phase": 1.5594008233531162,
+      "offset": [
+        0.06214524786137443,
+        -0.8664302180150705
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.316208689713461,
+        1.447212952770722
+      ],
+      "evader_start": [
+        1.2540634418520866,
+        2.3136431707857925
+      ],
+      "start_distance": 0.8686560622717108,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020300,
+      "orientation": 1,
+      "phase": 6.401459684021302,
+      "offset": [
+        -0.34161394407855306,
+        -1.5612946998665023
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.36462860610258097,
+        0.242759753902968
+      ],
+      "evader_start": [
+        0.706242550181134,
+        1.8040544537694703
+      ],
+      "start_distance": 1.5982306550120156,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020301,
+      "orientation": 2,
+      "phase": 20.932414105019355,
+      "offset": [
+        -1.905386098323853,
+        -1.9078578881738617
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.18765155807944034,
+        0.2010808099622395
+      ],
+      "evader_start": [
+        2.0930376564032933,
+        2.108938698136101
+      ],
+      "start_distance": 2.6963712476498896,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020400,
+      "orientation": 2,
+      "phase": 1.1934514856294365,
+      "offset": [
+        2.0003464812291916,
+        -1.1335095278177931
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.6717051083983216,
+        0.17714033293490827
+      ],
+      "evader_start": [
+        0.6713586271691301,
+        1.3106498607527013
+      ],
+      "start_distance": 2.2991802657946865,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020401,
+      "orientation": 3,
+      "phase": 26.559682154965547,
+      "offset": [
+        2.0717984394309834,
+        -1.0290010051318161
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.756585030059761,
+        0.23031850712281662
+      ],
+      "evader_start": [
+        0.6847865906287778,
+        1.2593195122546328
+      ],
+      "start_distance": 2.3132643260533254,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020500,
+      "orientation": 3,
+      "phase": 19.939391416074724,
+      "offset": [
+        -0.7641844603421739,
+        0.428827744039598
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.2476913422865468,
+        2.6246975364150424
+      ],
+      "evader_start": [
+        1.0118758026287207,
+        2.1958697923754444
+      ],
+      "start_distance": 0.8762825591591735,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020501,
+      "orientation": 0,
+      "phase": 12.485083015919082,
+      "offset": [
+        -0.5402013823654337,
+        0.6133746113923619
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3624119101683496,
+        2.718047350766871
+      ],
+      "evader_start": [
+        0.9026132925337833,
+        2.104672739374509
+      ],
+      "start_distance": 0.8173407780175026,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020600,
+      "orientation": 0,
+      "phase": 2.0660434178008655,
+      "offset": [
+        0.4053066015214508,
+        1.0080200472316814
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.6918335646721827,
+        2.830317016247661
+      ],
+      "evader_start": [
+        2.286526963150732,
+        1.8222969690159796
+      ],
+      "start_distance": 1.0864519579152265,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "circle",
+      "seed": 111020601,
+      "orientation": 1,
+      "phase": 23.429213774830913,
+      "offset": [
+        0.37577361089903816,
+        1.5584590456414547
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.687259077997685,
+        2.8054939557818237
+      ],
+      "evader_start": [
+        2.3114854670986467,
+        1.247034910140369
+      ],
+      "start_distance": 1.6031220800643273,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030000,
+      "orientation": 3,
+      "phase": 41.36880760807158,
+      "offset": [
+        -0.07043438527978085,
+        -0.1472299260155192
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.516374333151649,
+        1.4768995403846925
+      ],
+      "evader_start": [
+        1.58680871843143,
+        1.6241294664002117
+      ],
+      "start_distance": 0.16321045844024784,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030001,
+      "orientation": 0,
+      "phase": 40.108502846704425,
+      "offset": [
+        0.15026849526460873,
+        -0.1578464401605788
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        1.7062790173280633,
+        1.2993844314918388
+      ],
+      "evader_start": [
+        1.5560105220634546,
+        1.4572308716524176
+      ],
+      "start_distance": 0.21793604415162013,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030100,
+      "orientation": 0,
+      "phase": 8.093333436028312,
+      "offset": [
+        1.929604673486644,
+        -1.1872770852155075
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.7058571487461616,
+        0.4266173874807464
+      ],
+      "evader_start": [
+        0.7762524752595173,
+        1.6138944726962539
+      ],
+      "start_distance": 2.265612736771077,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030101,
+      "orientation": 1,
+      "phase": 28.148626345026546,
+      "offset": [
+        -0.4237973446016241,
+        -2.5584073906387146
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.9709853002695885,
+        0.16062382910985942
+      ],
+      "evader_start": [
+        1.3947826448712126,
+        2.719031219748574
+      ],
+      "start_distance": 2.593270631030665,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030200,
+      "orientation": 1,
+      "phase": 43.77606638784709,
+      "offset": [
+        -0.1502367851514188,
+        0.44386677038999167
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.338727837997605,
+        1.4862783321362723
+      ],
+      "evader_start": [
+        1.488964623149024,
+        1.0424115617462806
+      ],
+      "start_distance": 0.46860303186073726,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030201,
+      "orientation": 2,
+      "phase": 50.18719392300022,
+      "offset": [
+        -0.9445354130051538,
+        0.1345812701925373
+      ],
+      "start_group": "center",
+      "pursuer_start": [
+        1.6663946787968067,
+        1.5870203071883762
+      ],
+      "evader_start": [
+        2.6109300918019605,
+        1.4524390369958389
+      ],
+      "start_distance": 0.9540750833699899,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030300,
+      "orientation": 2,
+      "phase": 11.194227682373528,
+      "offset": [
+        -1.5873403699084805,
+        -1.2850667058385283
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.23871028608301578,
+        0.3156028130149953
+      ],
+      "evader_start": [
+        1.8260506559914962,
+        1.6006695188535236
+      ],
+      "start_distance": 2.042313856486284,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030301,
+      "orientation": 3,
+      "phase": 43.546463965094574,
+      "offset": [
+        -1.2767254502066838,
+        -1.5487635601039496
+      ],
+      "start_group": "bottom-left",
+      "pursuer_start": [
+        0.2594030311356965,
+        0.3781637900254922
+      ],
+      "evader_start": [
+        1.5361284813423803,
+        1.9269273501294417
+      ],
+      "start_distance": 2.0071612890625707,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030400,
+      "orientation": 3,
+      "phase": 36.92932910100902,
+      "offset": [
+        1.2489082827674323,
+        -0.8357542179889299
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.7706442849489035,
+        0.16779721728190317
+      ],
+      "evader_start": [
+        1.5217360021814712,
+        1.003551435270833
+      ],
+      "start_distance": 1.5027498167197972,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030401,
+      "orientation": 0,
+      "phase": 38.60115086324725,
+      "offset": [
+        1.0971289655449872,
+        -1.1621289517716455
+      ],
+      "start_group": "bottom-right",
+      "pursuer_start": [
+        2.8666809714040156,
+        0.22018579352460582
+      ],
+      "evader_start": [
+        1.7695520058590284,
+        1.3823147452962514
+      ],
+      "start_distance": 1.5981976309529675,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030500,
+      "orientation": 0,
+      "phase": 19.61178265310879,
+      "offset": [
+        -2.159307096301524,
+        1.4311913675088082
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.14350962137477957,
+        2.864021804588791
+      ],
+      "evader_start": [
+        2.3028167176763037,
+        1.4328304370799827
+      ],
+      "start_distance": 2.590543546549614,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030501,
+      "orientation": 1,
+      "phase": 37.69723448230614,
+      "offset": [
+        -1.2387520330202404,
+        0.9622584678570576
+      ],
+      "start_group": "top-left",
+      "pursuer_start": [
+        0.3221871654635757,
+        2.8563095223031385
+      ],
+      "evader_start": [
+        1.5609391984838161,
+        1.894051054446081
+      ],
+      "start_distance": 1.5685815115174573,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030600,
+      "orientation": 1,
+      "phase": 16.602077657903,
+      "offset": [
+        1.3923853990323964,
+        0.8841352739298085
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8622265499902952,
+        2.818518069505379
+      ],
+      "evader_start": [
+        1.4698411509578988,
+        1.9343827955755704
+      ],
+      "start_distance": 1.6493732997855712,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    },
+    {
+      "behavior": "directional-weave",
+      "seed": 111030601,
+      "orientation": 2,
+      "phase": 12.22229835023075,
+      "offset": [
+        1.1639489443586928,
+        1.0245100288421363
+      ],
+      "start_group": "top-right",
+      "pursuer_start": [
+        2.8461369160270484,
+        2.6358847871653843
+      ],
+      "evader_start": [
+        1.6821879716683557,
+        1.611374758323248
+      ],
+      "start_distance": 1.5506121192199647,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.15
+    }
+  ]
+}
