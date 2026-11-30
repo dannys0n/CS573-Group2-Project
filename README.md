@@ -10,7 +10,7 @@ CJ Osborne · Danny Son · Camila Basualdo Cibils · Kjell Gunnar Trimbo-Forthun
 
 Open the downloaded HTML in a browser to play both recordings inside the presentation.
 
-<details>
+<details open>
 <summary>Load and verify the frozen run</summary>
 
 ```python
@@ -177,7 +177,7 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 - The winning setting has the highest mean across confirmation seeds. Its top checkpoint becomes the demo policy [1,8].
 - Test cases match across controllers: five behaviors × seven starts × three caps × five cases.
 
-<details>
+<details open>
 <summary>Check the splits and summarize validation</summary>
 
 ```python
@@ -235,7 +235,7 @@ display(confirmation.style.format("{:.1f}").set_caption("Confirmation capture ra
 - The table above averages each seed’s **best checkpoint**. Its mean can differ from the last point on the curve.
 - The matched settings and disjoint panels keep the model-selection decision separate from the held-out comparison.
 
-<details>
+<details open>
 <summary>Plot confirmation learning curves</summary>
 
 ```python
@@ -268,7 +268,7 @@ plt.show()
 - **Mean and median time:** successful captures only. The median describes a typical success.
 - **Paired timing:** compare times only on cases both controllers captured.
 
-<details>
+<details open>
 <summary>Check matched cases and compute overall metrics</summary>
 
 ```python
@@ -317,7 +317,7 @@ display(overall.rename(index=labels, columns={
 | PPO 502 | 454 | 525 | 86.5 | 17.75 | 16.75 |
 | PPO 503 (selected) | 472 | 525 | 89.9 | 17.19 | 17.10 |
 
-<details>
+<details open>
 <summary>Plot capture rate by speed cap</summary>
 
 ```python
@@ -345,7 +345,7 @@ plt.show()
 - **Behavior:** 105 attempts per controller, across all caps.
 - **Speed cap:** 175 attempts per controller. Timing uses successes only.
 
-<details>
+<details open>
 <summary>Summarize behavior and speed conditions</summary>
 
 ```python
@@ -402,7 +402,7 @@ display(by_speed.style.set_caption("Median successful time by pursuer cap (captu
 - **Weave and figure-eight reached a ceiling.** Both methods captured every case on these paths. Figure-eight is useful evidence for one held-out script, with little ability to distinguish capture reliability here.
 - **The harder cap exposed seed variation.** At 0.15 units/s, one PPO seed fell below predictive while another beat it by 21 captures. The demo checkpoint is one validated run.
 
-<details>
+<details open>
 <summary>Compare paired captures and times</summary>
 
 ```python
@@ -445,7 +445,7 @@ Among 382 shared captures: predictive faster 318, PPO faster 63, tied 1. Median 
 - **Directional weave:** all capture. PPO finishes first in this clip.
 - [Full validation replay](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4). All 252 cases from the checkpoint-selection panel, shown separately from the held-out test examples.
 
-<details>
+<details open>
 <summary>Load the recordings</summary>
 
 ```python
@@ -548,7 +548,7 @@ The Python modules live in the **helpers/** folder.
 | **train_final_ppo.py**, **experiment.py** | Training, validation callbacks, checkpoint selection, locked evaluation, and reports. |
 | **record_full.py** | Regenerates complete recordings from saved cases and frozen checkpoints. |
 
-<details>
+<details open>
 <summary>Show supporting results</summary>
 
 ```python
@@ -587,7 +587,7 @@ display(compare.rename(index=labels, level="method").round(2))
 
 - A matched replay verifies the saved outcomes and times for greedy, predictive, and selected PPO.
 
-<details>
+<details open>
 <summary>Replay one matched case</summary>
 
 ```python
