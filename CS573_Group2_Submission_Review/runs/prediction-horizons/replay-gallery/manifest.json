@@ -1,0 +1,453 @@
+[
+  {
+    "file": "smooth-away.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "behavior",
+    "case": {
+      "behavior": "smooth-away",
+      "seed": 113000100,
+      "orientation": 1,
+      "phase": 0.5474233370853366,
+      "offset": [
+        0.4588307436908412,
+        -1.9700667077814435
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        1.9588307436908412,
+        0.17993329221855642
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.022792249457345,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 27.5,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "inner-perimeter.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "behavior",
+    "case": {
+      "behavior": "inner-perimeter",
+      "seed": 113010100,
+      "orientation": 2,
+      "phase": 21.311402773516228,
+      "offset": [
+        2.610427789601887,
+        -1.2384279071475497
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.770427789601887,
+        0.25845659285726275
+      ],
+      "evader_start": [
+        0.16000000000000014,
+        1.4968845000048123
+      ],
+      "start_distance": 2.8892969604953476,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 24.35,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "circle.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "behavior",
+    "case": {
+      "behavior": "circle",
+      "seed": 113020100,
+      "orientation": 3,
+      "phase": 6.890609055234161,
+      "offset": [
+        -2.025709150966216,
+        0.8676635277249662
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        0.29264232837653525,
+        2.1378791586797
+      ],
+      "evader_start": [
+        2.318351479342751,
+        1.2702156309547337
+      ],
+      "start_distance": 2.203709954066642,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 11.100000000000001,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "directional-weave.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "behavior",
+    "case": {
+      "behavior": "directional-weave",
+      "seed": 113030100,
+      "orientation": 0,
+      "phase": 2.5255872316008787,
+      "offset": [
+        2.4337508520098767,
+        0.3395313631799137
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.756479236721187,
+        1.9248302674529052
+      ],
+      "evader_start": [
+        0.3227283847113105,
+        1.5852989042729915
+      ],
+      "start_distance": 2.457320645793221,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 12.15,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "figure-eight.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "behavior",
+    "case": {
+      "behavior": "figure-eight",
+      "seed": 113040100,
+      "orientation": 1,
+      "phase": 16.024728638332743,
+      "offset": [
+        -0.15779148487890815,
+        -2.0769279534793488
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        1.6335982374264861,
+        0.22090417259210193
+      ],
+      "evader_start": [
+        1.7913897223053943,
+        2.2978321260714507
+      ],
+      "start_distance": 2.082913314721524,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 17.900000000000002,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "evader-speed-010.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "evader-speed",
+    "case": {
+      "behavior": "smooth-away",
+      "seed": 113000100,
+      "orientation": 1,
+      "phase": 0.5474233370853366,
+      "offset": [
+        0.4588307436908412,
+        -1.9700667077814435
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        1.9588307436908412,
+        0.17993329221855642
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.022792249457345,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17,
+      "evader_cap": 0.1
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.1,
+    "captured": true,
+    "elapsed_seconds": 35.25,
+    "measured_peak_evader_speed": 0.10000000000000003,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "evader-speed-015.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "evader-speed",
+    "case": {
+      "behavior": "smooth-away",
+      "seed": 113000100,
+      "orientation": 1,
+      "phase": 0.5474233370853366,
+      "offset": [
+        0.4588307436908412,
+        -1.9700667077814435
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        1.9588307436908412,
+        0.17993329221855642
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.022792249457345,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17,
+      "evader_cap": 0.15
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.15,
+    "captured": true,
+    "elapsed_seconds": 28.25,
+    "measured_peak_evader_speed": 0.15000000000000002,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "evader-speed-020.mp4",
+    "label": "Selected PPO | seed 503",
+    "purpose": "evader-speed",
+    "case": {
+      "behavior": "smooth-away",
+      "seed": 113000100,
+      "orientation": 1,
+      "phase": 0.5474233370853366,
+      "offset": [
+        0.4588307436908412,
+        -1.9700667077814435
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        1.9588307436908412,
+        0.17993329221855642
+      ],
+      "evader_start": [
+        1.5,
+        2.15
+      ],
+      "start_distance": 2.022792249457345,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17,
+      "evader_cap": 0.2
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 27.5,
+    "measured_peak_evader_speed": 0.16999933555895477,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6"
+    }
+  },
+  {
+    "file": "reward-control.mp4",
+    "label": "Control 503 (best)",
+    "purpose": "checkpoint",
+    "case": {
+      "behavior": "directional-weave",
+      "seed": 112030102,
+      "orientation": 2,
+      "phase": 32.55479089374509,
+      "offset": [
+        2.1738616546087,
+        0.5072262471341638
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.691952769341311,
+        2.114845867542561
+      ],
+      "evader_start": [
+        0.5180911147326106,
+        1.6076196204083975
+      ],
+      "start_distance": 2.2322528887112867,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 10.25,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-503-0.9985",
+      "file": "best.zip",
+      "sha256": "95a1b01020bd30d220a206184fd377b35d4abcd97dab6521598dbab98ae8e6c6",
+      "transitions": 1409024
+    }
+  },
+  {
+    "file": "reward-half-second.mp4",
+    "label": "0.5 s reward 503 (best)",
+    "purpose": "checkpoint",
+    "case": {
+      "behavior": "directional-weave",
+      "seed": 112030102,
+      "orientation": 2,
+      "phase": 32.55479089374509,
+      "offset": [
+        2.1738616546087,
+        0.5072262471341638
+      ],
+      "start_group": "opposite end",
+      "pursuer_start": [
+        2.691952769341311,
+        2.114845867542561
+      ],
+      "evader_start": [
+        0.5180911147326106,
+        1.6076196204083975
+      ],
+      "start_distance": 2.2322528887112867,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": false,
+    "elapsed_seconds": 50.0,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-horizon-1-503-0.9985",
+      "file": "best.zip",
+      "sha256": "af8f4da029644045c1000e51a3e6d75e8ce7843b2bac81ed60542659eb52bef2",
+      "transitions": 1228800
+    }
+  },
+  {
+    "file": "checkpoint-best.mp4",
+    "label": "Best validation (1.06M)",
+    "purpose": "checkpoint",
+    "case": {
+      "behavior": "inner-perimeter",
+      "seed": 112010002,
+      "orientation": 3,
+      "phase": 35.64125284912405,
+      "offset": [
+        0.03406659713585203,
+        -0.19824646233814258
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        2.874066597135852,
+        1.1811205790078034
+      ],
+      "evader_start": [
+        2.84,
+        1.379367041345946
+      ],
+      "start_distance": 0.20115216347333933,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": true,
+    "elapsed_seconds": 25.0,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-502-0.9985",
+      "file": "best.zip",
+      "sha256": "443d19dd30c96cc132c49f5d5a7c7602bea1eb791b9e0964ffcdae0347131637",
+      "transitions": 1064960
+    }
+  },
+  {
+    "file": "checkpoint-last.mp4",
+    "label": "Last checkpoint (1.41M)",
+    "purpose": "checkpoint",
+    "case": {
+      "behavior": "inner-perimeter",
+      "seed": 112010002,
+      "orientation": 3,
+      "phase": 35.64125284912405,
+      "offset": [
+        0.03406659713585203,
+        -0.19824646233814258
+      ],
+      "start_group": "close behind",
+      "pursuer_start": [
+        2.874066597135852,
+        1.1811205790078034
+      ],
+      "evader_start": [
+        2.84,
+        1.379367041345946
+      ],
+      "start_distance": 0.20115216347333933,
+      "escape_rule": "heading",
+      "pursuer_cap": 0.17
+    },
+    "pursuer_cap": 0.17,
+    "evader_cap": 0.2,
+    "captured": false,
+    "elapsed_seconds": 50.0,
+    "measured_peak_evader_speed": null,
+    "checkpoint": {
+      "run": "ppo-control-502-0.9985",
+      "file": "last.zip",
+      "sha256": "28b6bd5ff8e3486467c2f28dd4945bfc4457be577b4657776161c08a9c6d1692",
+      "transitions": 1409024
+    }
+  }
+]

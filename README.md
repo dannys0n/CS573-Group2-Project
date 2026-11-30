@@ -8,7 +8,7 @@ CJ Osborne · Danny Son · Camila Basualdo Cibils · Kjell Gunnar Trimbo-Forthun
 
 [Submission notebook](CS573_Group2_Submission_Review/project.ipynb) · [Download the presentation with both video players](other%20related%20files/CS573_Pursuit_Portable.html)
 
-Open the downloaded HTML in a browser to play both recordings inside the presentation.
+Open the downloaded HTML in a browser to play the looping clips inside the presentation.
 
 <details open>
 <summary>Load and verify the frozen run</summary>
@@ -55,7 +55,7 @@ if TRAIN_FROM_SCRATCH:
 import hashlib
 import json
 
-from IPython.display import Image, Video, display
+from IPython.display import Image, display
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -108,6 +108,14 @@ verification_summary = (f"Verified {len(frozen_core)} training/evaluation source
 - **Why these features?** Current motion makes it possible to anticipate a crossing. Scaling keeps distances, velocities, and time on comparable numerical ranges. The policy receives the current cap so one model can adapt across speed settings.
 - **What remains hidden?** The policy gets neither the evader’s script label nor its path phase. Two similar motion snapshots can therefore lead to different turns.
 
+![Seven starting layouts sampled from our locked test](CS573_Group2_Submission_Review/presentation-assets/starting-layouts.png)
+
+**Our implementation:** Blue marks the pursuer and orange marks the evader. Our seven layouts vary the starting gap and approach angle, and each controller faces the same cases. Figure 3 in [10] illustrates why it helps to check capture performance across different starting geometries.
+
+![Bajcsy et al. Figure 3, capture times across starting configurations](CS573_Group2_Submission_Review/presentation-assets/bajcsy-figure-3.png)
+
+**Inspiration:** Each point represents a sampled relative starting configuration. Color encodes normalized time to capture. The panels compare policies and evader models across 500 sampled starts. [Bajcsy et al. [10], Fig. 3 (source figure)](https://arxiv.org/html/2308.16185v1#S5.F3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## 2. Three ways to chase
 
 - **Greedy.** Steer toward the evader’s current position.
@@ -158,12 +166,28 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 - **Horizon variants:** add forecast-based reward feedback at **0.5, 1.0, 1.5, or 2.0 s** [6,7].
 - **Same input for all five:** a half-second forecast feature. The sweep tests the extra reward.
 
+![Our PPO objective illustrated at a clip range of 0.2](CS573_Group2_Submission_Review/presentation-assets/ppo-clipping.png)
+
+**Our implementation:** We use the clipped PPO objective [3] with a clip range of 0.2. The plot sets advantage to +1 and −1 so the two plateaus are easy to see. The objective stops rewarding a larger move in the favorable direction past a ratio of 1.2 or 0.8.
+
+![Schulman et al. Figure 1, clipped objective terms by advantage sign](CS573_Group2_Submission_Review/presentation-assets/schulman-figure-1.png)
+
+**Inspiration:** The original PPO figure plots the clipped objective for positive advantage on the left and negative advantage on the right. The red dots mark a probability ratio of 1, where the old and new policies agree on the sampled action’s probability. [Schulman et al. [3], § 3, Fig. 1 (cropped from the paper)](https://arxiv.org/pdf/1707.06347v2#page=3).
+
 ### Why train with this reward?
 
 - A capture-only reward can be rare early in training. Distance shaping gives feedback before the first capture, while the step cost favors quicker chases.
 - **Worked step.** If the gap shrinks from $`0.30`$ to $`0.25`$ units, the shaping contribution is about $`+0.101`$. After the step cost, that non-capture step earns about $`+0.091`$.
 - **Why look ahead?** A closing chaser can still overshoot. A short relative-motion forecast may reward an approach that leaves the chaser well positioned. An imminent turn or wall contact can make the extrapolation unreliable [6,7].
 - **What changed in the sweep?** The reward forecast horizon. Physics, observations, learning rate, and the training budget within each phase stayed matched.
+
+![Current and projected gaps in our 2D arena](CS573_Group2_Submission_Review/presentation-assets/relative-forecast.png)
+
+**Our implementation:** Solid dots show current positions and open dots show projected positions. We extend each velocity to estimate the future gap, using the linear projection in [7]. That gap supplied extra reward feedback in our horizon experiment.
+
+![Xu et al. Figure 6, predicted relative position and the capture cone](CS573_Group2_Submission_Review/presentation-assets/xu-figure-6.png)
+
+**Inspiration:** The authors’ diagram shows how the forecast reward uses predicted distance and angle relative to their capture cone. Their drone extension gives a linear projection in Equation 27. [Xu et al. [7], Fig. 6 and § 4.6.3, Eq. 27 (source figure)](https://www.mdpi.com/2504-446X/9/9/636) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 4. Fresh validation favored control
 
@@ -172,6 +196,14 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 | Screen all five settings | 401–403 | 655,360 | 168 validation |
 | Confirm two finalists | 501–503 | 1,409,024 | 252 fresh validation |
 | Test frozen policies and baselines | Frozen | — | 525 held-out |
+
+![Our screening, confirmation, and locked-test protocol](CS573_Group2_Submission_Review/presentation-assets/validation-protocol.png)
+
+**Our implementation:** We screened five reward settings, checked the two finalists with fresh training seeds and scenarios, then froze the policies for 525 matched test cases. This follows the motivation in [8] to check how sensitive a setting is to the seed before drawing conclusions.
+
+![Eimer et al. Figure 2, PPO return across hyperparameter values](CS573_Group2_Submission_Review/presentation-assets/eimer-figure-2.png)
+
+**Inspiration:** The four plots show how PPO return changes with clip range, entropy coefficient, or learning rate in the authors’ environments. Each point summarizes five seeds and the error bars show standard deviation. [Eimer, Lindauer, and Raileanu [8], Fig. 2 (cropped from the paper)](https://arxiv.org/pdf/2306.01324v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - Validation capture rate ranks checkpoints. Ties favor lower mean time with misses counted at 50 s.
 - The winning setting has the highest mean across confirmation seeds. Its top checkpoint becomes the demo policy [1,8].
@@ -438,49 +470,226 @@ Among 382 shared captures: predictive faster 318, PPO faster 63, tied 1. Median 
 - **Speed.** Predictive was faster on 318 of 382 shared captures. Median paired advantage: about **3.0 s**.
 - **Variation.** PPO seeds ranged from **75.0% to 89.9%** overall. At 0.15 units/s, PPO ranged from **90 to 123/175**, versus predictive’s **102/175** [9].
 
-## 6. The recording shows how the chasers differ
+## 6. Replay gallery
 
-- [Five-case replay · 3 min 13 s](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4). Opposite-end starts, pursuer cap 0.17 units/s.
-- **Smooth-away:** greedy times out. Predictive and PPO capture.
-- **Directional weave:** all capture. PPO finishes first in this clip.
-- [Full validation replay](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4). All 252 cases from the checkpoint-selection panel, shown separately from the held-out test examples.
+- Each clip is one chase and loops in its player.
+- Playback follows validation at **4×** during capture runs and **16×** in timeout-only segments. The timer shows simulation time.
+
+### Evader behavior
+
+The same PPO seed and speed caps apply to all five chases. The pursuer cap is **0.17 units/s** and the evader cap is **0.20 units/s**. Figure-eight was held out from training.
+
+We use one evader behavior per chase. De Souza Jr. et al.’s fixed-path benchmark [2] inspired our perimeter, circle, and weave scripts. The clips below show the versions we implemented.
+
+![De Souza Jr. et al. Figure 2, three scripted evader paths](CS573_Group2_Submission_Review/presentation-assets/desouza-figure-2.png)
+
+**Inspiration:** Arrows show the direction of travel along the three predefined routes in the authors’ fixed-path benchmark. [De Souza Jr. et al. [2], § V-A, Fig. 2 (source figure)](https://arxiv.org/html/2010.08193v2#S5.F2).
 
 <details open>
-<summary>Load the recordings</summary>
+<summary>Smooth-away</summary>
+
+[![Looping preview of Smooth-away](readme-assets/replay-loops/smooth-away.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/smooth-away.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/smooth-away.mp4)
+
+</details>
+
+<details open>
+<summary>Inner perimeter</summary>
+
+[![Looping preview of Inner perimeter](readme-assets/replay-loops/inner-perimeter.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/inner-perimeter.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/inner-perimeter.mp4)
+
+</details>
+
+<details open>
+<summary>Circle</summary>
+
+[![Looping preview of Circle](readme-assets/replay-loops/circle.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/circle.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/circle.mp4)
+
+</details>
+
+<details open>
+<summary>Directional weave</summary>
+
+[![Looping preview of Directional weave](readme-assets/replay-loops/directional-weave.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/directional-weave.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/directional-weave.mp4)
+
+</details>
+
+<details open>
+<summary>Figure-eight</summary>
+
+[![Looping preview of Figure-eight](readme-assets/replay-loops/figure-eight.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/figure-eight.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/figure-eight.mp4)
+
+</details>
+
+<details open>
+<summary>Notebook replay cell</summary>
 
 ```python
-from IPython.display import Markdown
+from html import escape
+from IPython.display import HTML
 
-if RECORD_FULL:
-    run_script("record_full.py", run)
+gallery = project / "runs/prediction-horizons/replay-gallery"
+clips = {clip["file"]: clip for clip in read_json(gallery / "manifest.json")}
 
-recordings = (
-    ("Curated test examples", "curated-replay.mp4"),
-    ("Full validation panel · 252 cases", "validation-replay.mp4"),
+replays = (
+    ('smooth-away.mp4', 'Smooth-away'),
+    ('inner-perimeter.mp4', 'Inner perimeter'),
+    ('circle.mp4', 'Circle'),
+    ('directional-weave.mp4', 'Directional weave'),
+    ('figure-eight.mp4', 'Figure-eight'),
 )
-for label, filename in recordings:
-    video = run / filename
-    display(Markdown(f"**{label}**"))
-    if video.is_file():
-        relative = os.path.relpath(video, project).replace(os.sep, "/")
-        display(Video(relative, embed=False, width=850))
-    else:
-        print("Recording is available after full rendering for this run.")
+for filename, label in replays:
+    path = gallery / clips[filename]["file"]
+    assert path.is_file(), path
+    url = escape(path.relative_to(project).as_posix(), quote=True)
+    display(HTML(
+        f'<details open><summary>{escape(label)}</summary>'
+        f'<video controls autoplay loop muted playsinline preload="auto" src="{url}" '
+        'style="width:100%;max-width:600px"></video></details>'
+    ))
 ```
 
 </details>
 
-### Curated test replay
+### Evader speed
 
-[![Animated preview of greedy, predictive, and PPO running the same test chase](readme-assets/curated-replay-preview.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4)
+All three clips use the same smooth-away start, evader behavior, and PPO checkpoint. The pursuer cap stays at **0.17 units/s**. The evader’s measured peak speeds are **0.10, 0.15, and 0.17 units/s**. The default cap is 0.20 units/s and the script peaks near 0.17 units/s.
 
-[Open the full MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4)
+<details open>
+<summary>Evader cap 0.10 units/s</summary>
 
-### Full validation replay
+[![Looping preview of Evader cap 0.10 units/s](readme-assets/replay-loops/evader-speed-010.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-010.mp4)
 
-[![Animated preview of the matched validation replay](readme-assets/validation-replay-preview.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4)
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-010.mp4)
 
-[Open the full MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4)
+</details>
+
+<details open>
+<summary>Evader cap 0.15 units/s</summary>
+
+[![Looping preview of Evader cap 0.15 units/s](readme-assets/replay-loops/evader-speed-015.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-015.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-015.mp4)
+
+</details>
+
+<details open>
+<summary>Evader cap 0.20 units/s · default</summary>
+
+[![Looping preview of Evader cap 0.20 units/s · default](readme-assets/replay-loops/evader-speed-020.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-020.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-020.mp4)
+
+</details>
+
+<details open>
+<summary>Notebook replay cell</summary>
+
+```python
+replays = (
+    ('evader-speed-010.mp4', 'Evader cap 0.10 units/s'),
+    ('evader-speed-015.mp4', 'Evader cap 0.15 units/s'),
+    ('evader-speed-020.mp4', 'Evader cap 0.20 units/s · default'),
+)
+for filename, label in replays:
+    path = gallery / clips[filename]["file"]
+    assert path.is_file(), path
+    url = escape(path.relative_to(project).as_posix(), quote=True)
+    display(HTML(
+        f'<details open><summary>{escape(label)}</summary>'
+        f'<video controls autoplay loop muted playsinline preload="auto" src="{url}" '
+        'style="width:100%;max-width:600px"></video></details>'
+    ))
+```
+
+</details>
+
+### PPO reward and checkpoint selection
+
+Each pair uses a matched validation case and seed. These examples show how decisions can differ. Model selection used scores across the full validation panel.
+
+<details open>
+<summary>Seed 503 · control reward</summary>
+
+[![Looping preview of Seed 503 · control reward](readme-assets/replay-loops/reward-control.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-control.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-control.mp4)
+
+</details>
+
+<details open>
+<summary>Seed 503 · 0.5 s forecast reward</summary>
+
+[![Looping preview of Seed 503 · 0.5 s forecast reward](readme-assets/replay-loops/reward-half-second.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-half-second.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-half-second.mp4)
+
+</details>
+
+<details open>
+<summary>Seed 502 · validation-best checkpoint at 1.06M transitions</summary>
+
+[![Looping preview of Seed 502 · validation-best checkpoint at 1.06M transitions](readme-assets/replay-loops/checkpoint-best.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-best.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-best.mp4)
+
+</details>
+
+<details open>
+<summary>Seed 502 · final checkpoint at 1.41M transitions</summary>
+
+[![Looping preview of Seed 502 · final checkpoint at 1.41M transitions](readme-assets/replay-loops/checkpoint-last.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-last.mp4)
+
+[Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-last.mp4)
+
+</details>
+
+<details open>
+<summary>Notebook replay cell</summary>
+
+```python
+replays = (
+    ('reward-control.mp4', 'Seed 503 · control reward'),
+    ('reward-half-second.mp4', 'Seed 503 · 0.5 s forecast reward'),
+    ('checkpoint-best.mp4', 'Seed 502 · validation-best checkpoint at 1.06M transitions'),
+    ('checkpoint-last.mp4', 'Seed 502 · final checkpoint at 1.41M transitions'),
+)
+for filename, label in replays:
+    path = gallery / clips[filename]["file"]
+    assert path.is_file(), path
+    url = escape(path.relative_to(project).as_posix(), quote=True)
+    display(HTML(
+        f'<details open><summary>{escape(label)}</summary>'
+        f'<video controls autoplay loop muted playsinline preload="auto" src="{url}" '
+        'style="width:100%;max-width:600px"></video></details>'
+    ))
+```
+
+</details>
+
+### Replay files
+
+- [Clip manifest](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/manifest.json) lists the case, outcome, and checkpoint behind each clip.
+- [Curated test recording](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4) and [full validation recording](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4) are available as downloads.
+
+<details open>
+<summary>Regenerate the full recordings</summary>
+
+```python
+if RECORD_FULL:
+    run_script("record_full.py", run)
+```
+
+</details>
 
 ## 7. Capture reliability and capture speed tell different stories
 
@@ -637,3 +846,4 @@ The group shared work across the simulator, experiments, evaluation, and present
 7. Xu et al., [*A DRL Framework for Autonomous Pursuit-Evasion*](https://doi.org/10.3390/drones9090636), 2025, § 4.6.3, Eq. 27.
 8. T. Eimer, M. Lindauer, and R. Raileanu, [*Hyperparameters in Reinforcement Learning and How To Tune Them*](https://proceedings.mlr.press/v202/eimer23a.html), ICML 2023.
 9. R. Agarwal et al., [*Deep Reinforcement Learning at the Edge of the Statistical Precipice*](https://arxiv.org/abs/2108.13264), NeurIPS 2021, §§ 1 and 4.
+10. A. Bajcsy et al., [*Learning Vision-based Pursuit-Evasion Robot Policies*](https://arxiv.org/abs/2308.16185), 2023, Fig. 3 and § 5.2.
