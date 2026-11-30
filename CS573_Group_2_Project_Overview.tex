@@ -1,0 +1,525 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.79in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,enumitem,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{17283D}
+\definecolor{accent}{HTML}{155B62}
+\definecolor{muted}{HTML}{48586B}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,
+  pdftitle={Learning to Intercept an Evader in 2D},
+  pdfsubject={CS573 Group 2 expanded technical presentation backbone}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.17}
+\setlist[itemize]{leftmargin=1.4em,itemsep=.45em,topsep=.28em,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted} CS573 \enspace / \enspace Group 2}
+\rhead{\small\color{muted} Fall 2026}
+\lfoot{\small\color{muted} Learning to Intercept an Evader in 2D}
+\rfoot{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\newcommand{\sheet}[2]{\section*{\color{ink}#1}\vspace{-.6em}
+  {\color{accent}\small\bfseries #2}\par\vspace{.35em}}
+\newcommand{\sub}[1]{\vspace{.14em}{\color{accent}\bfseries #1}\par}
+\newcommand{\src}[1]{\par{\small\color{muted}\raggedright #1\par}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\unit}{\operatorname{unit}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\I}{\mathbf{1}}
+\newenvironment{symbolkey}{%
+  \par\smallskip\noindent\begingroup\small\renewcommand{\arraystretch}{1.04}%
+  \begin{tabular}{@{}p{.24\linewidth}p{.72\linewidth}@{}}%
+  \textbf{Symbol} & \textbf{Description} \\ \midrule
+}{\end{tabular}\endgroup\par\smallskip}
+\begin{document}
+\color{ink}
+
+\sheet{Learning to Intercept an Evader in 2D}{Expanded technical presentation backbone \enspace / \enspace CS573 Group 2}
+CJ Osborne, Danny Son, Camila Basualdo Cibils, and Kjell Gunnar Trimbo-Forthun
+
+\sub{Opening}
+\begin{itemize}
+  \item \textbf{Related work.} De Souza Jr. et al.\ compare learned and classical pursuit across team sizes and relative speeds. Their TD3 study provides domain context for our single-pursuer PPO study~[2].
+\end{itemize}
+\begin{itemize}
+  \item \textbf{Research question.} In a bounded 2D arena, under what conditions does a learned pursuer capture a scripted evader more reliably than direct chase or constant-velocity interception?~[11]
+  \item \textbf{Comparison.} Run greedy pursuit, predictive pursuit, and PPO on identical held-out scenario specifications. Vary where the chase starts, how the evader moves, and how fast the pursuer is allowed to go.
+  \item \textbf{Finding.} The validation-selected PPO captured \(472/525\) test cases. Predictive pursuit captured \(392/525\), with a shorter median among its successful attempts. The size of PPO's capture advantage differed by training seed and speed cap~[15].
+  \item \textbf{Secondary question.} Does adding a reward based on predicted separation improve PPO? The \(0.5\)-second variant led screening. At the larger confirmation budget on fresh seeds and scenarios, the control had the higher mean validation capture rate~[15].
+\end{itemize}
+
+\sub{Suggested sequence}
+\begin{tabular}{@{}p{.12\linewidth}p{.28\linewidth}p{.53\linewidth}@{}}
+\toprule
+Time & Topic & Show or explain \\
+\midrule
+3 min & Question and setup & Arena, data generation, and the observation vector \\
+2.5 min & Baselines & Current target versus predicted meeting point \\
+3.5 min & Learning and reward & Actor, critic, rollouts, and worked reward step \\
+2.5 min & Experimental design & Matched and fresh seeds, validation, locked test \\
+3 min & Test results & Captures, conditional time, behavior and speed \\
+4 min & Recorded demo & Three-minute replay plus two short pauses \\
+1.5 min & Takeaway & Limits and next experiments \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item The pacing totals 20 minutes including the recording and pauses. The notebook is the presentation. This document provides implementation notes and Q\&A detail. Assign sections so every group member speaks in their own words~[10].
+  \item Cue \code{curated-replay.mp4} from \code{runs/prediction-horizons}. It runs 3 minutes 13 seconds and shows three controllers on five cases at a pursuer cap of \(0.17\) units/s, all with the opposite-end start label. Pause on a useful setup or outcome, then return to the matched-test table for the broader comparison~[15].
+\end{itemize}
+\src{Course handout, pp. 3--5 [10]. Proposed scope and baselines [11]. See page \pageref{refs} for references and run files.}
+
+\clearpage
+\sheet{1. Simulator and observations}{What the pursuer sees, does, and has to accomplish}
+\begin{itemize}
+  \item \textbf{Episode.} A chase begins from seeded positions and ends when the gap at a simulation step is at most \(0.03\) units or the \(50\)-second deadline is reached. The \(3\times3\)-unit arena advances in \(0.05\)-second steps, so a timeout lasts \(1{,}000\) steps~[12,15,16].
+  \item \textbf{Motion.} The evader's configured speed cap is \(0.20\) units/s. The pursuer cap is \(0.20\), \(0.17\), or \(0.15\) units/s, or \(100\%\), \(85\%\), or \(75\%\) of the evader's nominal cap. The acceleration limits are \(0.20\) and \(0.30\) units/s\(^2\), respectively. The caps bound speeds. Actual speeds depend on movement and steering~[15,16].
+  \item \textbf{Physics within a step.} The position advances using the current velocity. Acceleration changes the next velocity, with magnitude limits on the command and speed. Positions are clipped at the walls and the impacted velocity component reverses~[16].
+\end{itemize}
+\begin{align*}
+ \tilde{\mathbf p}_{t+1}&=\mathbf p_t+\mathbf v_t\Delta t,\\
+ \tilde{\mathbf v}_{t+1}&=\operatorname{limit}_{v_{\max}}
+    \bigl(\mathbf v_t+a_{\max}\Delta t\,\operatorname{limit}_{1}(\mathbf a_t)\bigr).
+\end{align*}
+\begin{symbolkey}
+\(\mathbf p_t,\mathbf v_t\) & Position and velocity at step \(t\). \\
+\(\mathbf a_t\) & Two-component acceleration command. \\
+\(a_{\max},v_{\max}\) & Acceleration and speed caps. \\
+\(\Delta t\) & Time per simulation step, \(0.05\) seconds. \\
+\(\tilde{\mathbf p},\tilde{\mathbf v}\) & Provisional position and velocity before applying the wall rule. \\
+\(\operatorname{limit}_b\) & Rescales a vector longer than \(b\) to length \(b\). \\
+\end{symbolkey}
+\begin{itemize}
+  \item \textbf{Why overshooting can happen.} Moving toward the evader changes acceleration first. If the pursuer is already closing quickly near the evader, momentum persists while it brakes or turns. A single snapshot showing small separation does not imply capture.
+  \item \textbf{PPO input.} The 19 normalized numbers encode both positions and velocities, relative position and velocity, separation and closing speed, a half-second relative-position projection, time remaining, capture radius, and current pursuer cap. Classical controllers use the same available measurements and cap, with the quantities needed by their own formulas~[16].
+  \item \textbf{Evader and starts.} One script runs throughout each episode. Smooth-away reacts to the pursuer and steers toward wall-following near the edge. Inner-perimeter, circle, and directional weave track predefined reference paths. Figure-eight is held out of training and selection for this run. Start groups cover close behind, opposite end, center, and all four corners. Rotation, path phase, and placement vary across scenarios~[15,16].
+  \item \textbf{What is hidden.} PPO gets no evader script label or future path. The simulator keeps the script and its phase. Current observations can therefore be insufficient to determine how the evader will turn next~[12,16].
+\end{itemize}
+\src{RL Lecture 1, pp. 8, 14--15 and 21. RL Lecture 2, pp. 13 and 18 [12]. Implementation [16] in \code{environment.py}, \code{experiment\_env.py}, \code{scripted\_scenarios.py}, and \code{train\_speed\_sweep.py}.}
+
+\clearpage
+\sheet{1a. From scenario specifications to episodes}{How the simulator produces training and evaluation data}
+\sub{Reset and scenario generation}
+\begin{itemize}
+  \item \textbf{Entry point.} \code{SpeedScenario.reset} creates a training case from the run seed, worker index, and episode index. It cycles four familiar behaviors, seven start groups, and three pursuer speed caps. A seeded generator picks geometry, a path phase, and a quarter-turn orientation~[15,16].
+  \item \textbf{Start constraints.} A close-behind start proposes a \(0.15\)--\(0.32\) unit offset behind the reference heading. An opposite-end start requires at least \(1.85\) units of separation. The proposal is checked against the arena margins and minimum gap. The reference heading places the agents. Both actual velocities start at zero~[16].
+  \item \textbf{Why structure the starts?} Close, distant, centered, and corner starts pose different braking, route choice, and wall challenges. Random offsets within each group add variety while the groups make the evaluation easy to audit.
+  \item \textbf{Controlled comparison.} Fixed evaluation manifests contain behavior, seed, start group, orientation, phase, offset, and cap. We reuse a layout across all three caps so changes are interpretable as speed-condition changes. All controllers start from each identical case specification~[15,16].
+\end{itemize}
+\sub{Who controls the evader?}
+\begin{itemize}
+  \item Smooth-away steers away from the pursuer in the interior, then turns toward a boundary-following heading near the walls. Steering blends angles to avoid cancelling two velocity vectors. The controller also limits outward drift near the boundary~[16].
+  \item Inner-perimeter, circle, directional weave, and figure-eight track time-indexed reference paths. The evader follows its reference using its own feedback and respects the common acceleration model. These scripts offer repeatable turns, which let us test where the predictive baseline's steady-motion assumption works or fails~[16].
+  \item The reactive script applies the same rule to every controller. Its future motion can differ between controllers because each pursuer takes different actions.
+\end{itemize}
+\sub{End of a step}
+\begin{itemize}
+  \item Calculate both commands from the current state. Advance positions using the old velocities, update the velocities, and reflect the impacted component at a wall. Then compute the new gap, determine capture or timeout, and return the next observation, reward, and diagnostics~[16].
+  \item The \(50\)-second deadline is part of the task. The policy observes remaining time. \code{ExperimentEnv.step} treats capture and deadline as terminal for this PPO run, with no future value beyond the terminal state~[12,16].
+\end{itemize}
+\src{Code path [16]: \code{start\_scenarios.diverse\_case}, \code{SpeedScenario.reset}, \code{ScriptedScenario.reset}, \code{PursuitEnv.step}.}
+
+\clearpage
+\sheet{1b. The 19-element PPO observation}{Input layout, units, and fairness}
+\begin{center}\small
+\begin{tabular}{@{}p{.12\linewidth}p{.29\linewidth}p{.53\linewidth}@{}}
+\toprule
+Indices & Features & Actual scaling \\
+\midrule
+0--3 & Both positions & \(2\mathbf p/3-1\) for each agent. \\
+4--7 & Both velocities & \(\mathbf v/0.20\) for each agent. \\
+8--9 & Relative position & \((\mathbf p_e-\mathbf p_p)/3\). \\
+10--11 & Relative velocity & \((\mathbf v_e-\mathbf v_p)/0.40\). \\
+12 & Separation & \(d/(3\sqrt{2})\), scaled by the arena diagonal. \\
+13 & Closing speed & Radial closing speed divided by \(0.40\). Positive when the gap is closing. \\
+14--15 & Half-second relative forecast & \(\clip((\mathbf r+0.5\mathbf v_{\rm rel})/3,-1,1)\). \\
+16--18 & Time, radius, cap & \(1-t/1000,\ R/0.14,\ v_{p,\max}/0.20\). \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{symbolkey}
+\(\mathbf p,\mathbf v\) & Position and velocity for either agent. Subscripts \(p,e\) distinguish pursuer and evader. \\
+\(\mathbf r,d\) & Relative position \(\mathbf p_e-\mathbf p_p\) and its Euclidean length. \\
+\(\mathbf v_{\rm rel}\) & Relative velocity \(\mathbf v_e-\mathbf v_p\). \\
+\(t,R,v_{p,\max}\) & Elapsed step count, capture radius, and pursuer speed cap. \\
+\end{symbolkey}
+\begin{itemize}
+  \item \textbf{Why scale?} The fixed arena and reference speeds bring distances, velocities, and time onto comparable ranges. Position helps identify walls. Relative motion helps the policy anticipate a crossing. Providing the cap lets one network serve all speed conditions~[16].
+  \item \textbf{Where the final vector is built.} \code{ExperimentEnv} adds the forecast, remaining time, and radius. \code{SpeedScenario} overwrites relative velocity and closing speed using the common velocity scale, then appends the active pursuer cap. The resulting Gymnasium observation is a float32 box of length 19~[16].
+  \item \textbf{Baseline adapter.} The baseline path takes the first eight features, maps positions back to the baseline's \(0\)--\(1\) coordinates, and passes in the actual cap for the case. Predictive pursuit uses evader velocity and relative position in world units. Each controller has access to the same measurements, with feature engineering specific to PPO~[16].
+  \item \textbf{Common forecast input.} The half-second feature uses only current measurements and appears in all five reward settings. The sweep changes the extra training reward. A feature ablation would test the value of the input.
+\end{itemize}
+\src{Code path [16]: \code{enhanced\_observation}, \code{ExperimentEnv.\_observation}, \code{SpeedScenario.\_observation}, and \code{baseline}.}
+
+\clearpage
+\sheet{2. Classical baselines}{Two simple controllers with explicit assumptions}
+\sub{Greedy pursuit}
+\begin{itemize}
+  \item Accelerate toward the evader's current position. Recompute that direction at each step~[1,16].
+  \item Example. If the evader is directly to the right and already moving upward, greedy initially points right. It curves upward as the evader's measured position moves.
+\end{itemize}
+\[
+ \mathbf r=\mathbf p_e-\mathbf p_p,\qquad
+ \mathbf a_{\mathrm{greedy}}=\unit(\mathbf r).
+\]
+\sub{Constant-velocity predictive pursuit}
+\begin{itemize}
+  \item Extrapolate the evader's current velocity. Find the earliest feasible meeting time for an idealized pursuer that can travel at its cap immediately. Then aim toward the estimated meeting point~[16].
+\end{itemize}
+\begin{align*}
+ \norm{\mathbf r+\mathbf v_e\tau}&=v_{p,\max}\tau,\\
+ (\mathbf v_e\!\cdot\!\mathbf v_e-v_{p,\max}^{\,2})\tau^2
+ +2(\mathbf r\!\cdot\!\mathbf v_e)\tau+\mathbf r\!\cdot\!\mathbf r&=0,\\
+ \mathbf a_{\mathrm{predictive}}&=\unit(\mathbf q-\mathbf p_p).
+\end{align*}
+\begin{symbolkey}
+\(\mathbf p_p,\mathbf p_e\) & Pursuer and evader positions, respectively. \\
+\(\mathbf r\) & Evader position relative to the pursuer. \\
+\(\mathbf v_e\) & Evader velocity in arena coordinates. \\
+\(v_{p,\max}\) & Current pursuer speed cap. \\
+\(\tau\) & Projected meeting time, in seconds. \\
+\(\mathbf q\) & Projected evader position after applying the horizon and arena bounds. \\
+\(\mathbf a_{\rm greedy},\mathbf a_{\rm predictive}\) & Acceleration commands from the two controllers. \\
+\(\unit(\cdot)\) & Returns a unit direction, or zero for a zero vector. \\
+\end{symbolkey}
+\begin{itemize}
+  \item \textbf{Implementation details.} Use the smallest nonnegative root, capped at \(3\) s. When there is no usable root, use \(0.5\) s. Project with \(\mathbf p_e+\mathbf v_e\tau\) and clip the aim point to the arena. The chosen direction is an acceleration command, subject to shared simulator limits~[16].
+  \item \textbf{Concrete example.} If the evader is \(0.30\) units to the right and receding right at \(0.05\) units/s, with a pursuer cap of \(0.20\) units/s, the idealized meeting time is \(0.30/(0.20-0.05)=2\) s. The estimated point is \(0.40\) units to the right. A turn before then changes the estimate.
+  \item \textbf{Why compare both?} Greedy tests whether a learned policy improves on direct chase. Predictive tests whether it improves on an explicit, inexpensive way to lead a moving evader under the same physics.
+\end{itemize}
+\src{Shneydor~[1], Ch. 3, provides pure-pursuit context. The constant-velocity equations above follow from equating travel distance and projected separation. Code [16] in \code{baselines.py}.}
+
+\clearpage
+\sheet{3. PPO training}{From simulated steps to a policy update}
+\begin{itemize}
+  \item \textbf{Actor.} The actor's input is the observation vector \(\mathbf o_t\). During training it samples a continuous command from its policy distribution \(\pi_\theta(\cdot\mid\mathbf o_t)\). Evaluation uses deterministic predictions~[3,5,16].
+  \item \textbf{Critic.} \(V(\mathbf o_t)\) estimates the expected discounted reward from the current observation under the policy. Advantage \(\hat A_t\) estimates how much better or worse the sampled action did relative to that expectation~[3,4].
+  \item \textbf{Rollout and update.} The current policy generates \(8\times256=2{,}048\) transitions across eight simulator instances. PPO takes ten optimization passes over this rollout in minibatches of 128, then gathers fresh transitions. One rollout can span portions of several episodes~[3,5,15].
+\end{itemize}
+\sub{Clipped policy objective [3,5]}
+\begin{align*}
+ \rho_t(\theta)&=\frac{\pi_\theta(\mathbf a_t\mid\mathbf o_t)}
+                         {\pi_{\theta_{\mathrm{old}}}(\mathbf a_t\mid\mathbf o_t)},\\
+ L^{\mathrm{clip}}(\theta)&=\mathbb E_t\!\left[
+ \min\!\left(\rho_t\hat A_t,\ \clip(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\right)
+ \right].
+\end{align*}
+\begin{symbolkey}
+\(\mathbf o_t,\mathbf a_t\) & Observation and sampled action at step \(t\). \\
+\(\theta,\theta_{\rm old}\) & Updated actor parameters and parameters used to collect the rollout. \\
+\(\pi_\theta(\mathbf a_t\mid\mathbf o_t)\) & Action density assigned by the updated policy. \\
+\(\rho_t,\hat A_t\) & New-to-old action density ratio and estimated advantage. \\
+\(L^{\rm clip},\mathbb E_t\) & Clipped policy objective and mean estimated over rollout samples. \\
+\(\epsilon,\clip\) & Clip half-width \(0.2\), giving the interval \([0.8,1.2]\), and clamp operation. \\
+\end{symbolkey}
+\begin{itemize}
+  \item Clipping removes the incentive for making a beneficial ratio change larger after it reaches the clip bound~[3].
+  \item \textbf{Example.} With a positive advantage and a ratio of \(1.4\), the clipped objective uses the \(1.2\hat A_t\) term. This applies to the training objective. The simulator's separate action limit bounds acceleration.
+\end{itemize}
+\sub{Connection to temporal-difference learning [4,12]}
+\[
+ \delta_t=r_t+\gamma V(\mathbf o_{t+1})-V(\mathbf o_t),
+ \qquad
+ \hat A_t=\sum_{\ell\ge 0}(\gamma\lambda)^\ell\delta_{t+\ell}.
+\]
+\begin{symbolkey}
+\(\delta_t,V(\mathbf o_t)\) & One-step temporal-difference error and critic estimate. \\
+\(r_t,\gamma,\lambda\) & Step reward, discount, and GAE weighting parameter. \\
+\(\ell,\hat A_t\) & Index of a later step and weighted advantage estimate. \\
+\end{symbolkey}
+\begin{itemize}
+  \item The rollout computation accounts for episode boundaries and bootstraps where appropriate. A terminal transition has zero next value~[3--5].
+  \item \textbf{Actual settings.} SB3 \code{MlpPolicy} on CPU, actor and critic each with two 128-unit layers, learning rate \(10^{-4}\), \(\gamma=0.9985\), GAE \(\lambda=0.95\), entropy coefficient \(0.001\), value-loss coefficient \(0.5\), and gradient-norm limit \(0.5\)~[5,15].
+\end{itemize}
+
+\clearpage
+\sheet{3a. What the training job actually does}{Inside one seeded PPO run}
+\begin{itemize}
+  \item \textbf{Set up.} Each job builds eight in-process environments with \code{DummyVecEnv} and initializes Stable-Baselines3 PPO on CPU. Its actor and critic each have two 128-unit layers. A two-dimensional continuous policy fits acceleration directly. The critic supplies a value estimate for each observation~[3--5,15,16].
+  \item \textbf{Collect.} Each rollout holds \(256\) steps from each worker, or \(2{,}048\) transitions. A transition links an observation and sampled action with the reward and next observation. Finished environments reset so collection continues across episode boundaries~[3,5,16].
+  \item \textbf{Learn.} PPO uses GAE to turn reward and value predictions into advantages. It makes ten optimization passes, using 128 transitions per minibatch. It then collects a fresh rollout under the updated policy~[3--5,15].
+  \item \textbf{Update settings.} Learning rate \(10^{-4}\), clipping \(\epsilon=0.2\), discount \(0.9985\), GAE \(\lambda=0.95\), entropy coefficient \(0.001\), value-loss coefficient \(0.5\), maximum gradient norm \(0.5\)~[15,16].
+  \item \textbf{Why this tradeoff?} PPO directly supports continuous commands and offers a well-documented implementation. Its fresh rollouts cost simulator steps. We can afford repeated runs in this small simulator and keep the optimizer fixed to isolate the reward experiment~[3,5,8].
+\end{itemize}
+\sub{Checkpoint callback and reproducibility}
+\begin{itemize}
+  \item \textbf{During training}, the callback accumulates per-episode base and shaped returns. It periodically evaluates with deterministic actions on a fixed validation panel and saves \code{best.zip} whenever the ranked validation score improves. It also saves \code{last.zip} at the end~[16].
+  \item \textbf{Schedule.} Screen jobs score at \(327{,}680\), \(491{,}520\), and \(655{,}360\) transitions. Confirmation scores at \(327{,}680\), \(655{,}360\), \(901{,}120\), \(1{,}064{,}960\), \(1{,}228{,}800\), and \(1{,}409{,}024\)~[15,16].
+  \item \textbf{Training budget.} \(5\times3\) screening jobs plus \(2\times3\) confirmation jobs request a total of \(18{,}284{,}544\) simulator transitions. Each confirmation job starts fresh. The winning configuration retains its three validation-selected checkpoints~[15].
+  \item \textbf{Read the saved config.} The PPO discount is the top-level \(\gamma=0.9985\) in the job config. The physics defaults also contain legacy reward fields. The final step path applies the distance potential in \code{ExperimentEnv.step} and the optional forecast potential in \code{DiagnosticScenario.step}. The final run trains at the target capture radius throughout~[15,16].
+\end{itemize}
+\src{Code path [16]: \code{train\_final\_ppo.train} and \code{experiment.train\_job}. Exact version and settings in the selected checkpoint's \code{config.json} [15].}
+
+\clearpage
+\sheet{4. Reward and prediction}{What the policy optimizes and what the sweep changes}
+\sub{The control reward [6,16]}
+\begin{align*}
+ d(s)&=\norm{\mathbf p_e-\mathbf p_p},\qquad
+ \Phi_{\mathrm{dist}}(s)=-2d(s),\\
+ r_t&=10\I_{\mathrm{capture\ on\ step}\ t}-0.01
+     +\gamma\Phi_{\mathrm{dist}}(s_{t+1})-\Phi_{\mathrm{dist}}(s_t),\\
+ G_0&=\sum_{t=0}^{T-1}\gamma^t r_t .
+\end{align*}
+\begin{symbolkey}
+\(s_t,d(s)\) & Simulator state at step \(t\) and distance between the agents. \\
+\(\Phi_{\rm dist}(s)\) & Distance potential. The successor potential is zero at capture or timeout. \\
+\(r_t,\gamma\) & Step reward and discount factor \(0.9985\). \\
+\(\mathbf 1_{\rm capture}\) & One on a capture step and zero otherwise. \\
+\(T,G_0\) & Episode length in steps and discounted return from the start. \\
+\end{symbolkey}
+\begin{itemize}
+  \item \textbf{Why these pieces are there.} Capture earns the bonus. Every step costs \(0.01\), so prolonged chases accumulate a cost. The potential difference supplies intermediate feedback. For a nonterminal step that reduces the gap from \(0.30\) to \(0.25\), its contribution is \(2(0.30-0.9985\cdot0.25)\approx0.101\)~[16].
+  \item \textbf{Why use a potential difference?} Ng et al.\ give the discount-consistent form~[6]. The discounted shaping terms telescope to \(-\Phi(s_0)+\gamma^T\Phi(s_T)\). With the terminal value set to zero, that is a starting-state constant. It can change the learning signal while preserving the ordering of policies under the ideal discounted objective from a given start. Finite training can still produce different learned policies.
+\end{itemize}
+\sub{Forecast-based reward tested in the sweep [6,7,16]}
+\begin{align*}
+ \widehat{\mathbf r}_{h}(s)&=(\mathbf p_e-\mathbf p_p)+h(\mathbf v_e-\mathbf v_p),\\
+ \Phi_{h}(s)&=w\max(0,1-d(s)/0.4)\bigl(d(s)-\norm{\widehat{\mathbf r}_{h}(s)}\bigr).
+\end{align*}
+\begin{symbolkey}
+\(h,\widehat{\mathbf r}_h\) & Forecast horizon in seconds and predicted relative position at that horizon. \\
+\(\mathbf v_e-\mathbf v_p\) & Evader velocity relative to the pursuer. \\
+\(\Phi_h(s),w\) & Forecast potential and weight. The four variants use \(w=0.4\). \\
+\(\max(0,1-d(s)/0.4)\) & Distance gate. It tapers the added term to zero at a gap of \(0.4\) units. \\
+\end{symbolkey}
+\begin{itemize}
+  \item Variants add \(\gamma\Phi_h(s_{t+1})-\Phi_h(s_t)\), with zero terminal successor potential~[6,16].
+  \item \textbf{What stayed fixed.} Control uses \(w=0\) for this extra term and keeps distance shaping. All five configurations get a \(0.5\)-second relative-position feature in their input. The experiment varied the reward, so the result leaves the effect of that common input feature open~[15,16].
+  \item \textbf{Why test several horizons?} Near a crossing, a short forecast can indicate whether the agents are about to separate. A longer straight-line forecast can misread an imminent scripted turn or wall contact. Xu et al.\ motivate projecting relative motion~[7]. The gate, weights, and fixed horizons are this project's choices.
+\end{itemize}
+\src{Ng et al.~[6]. Xu et al.~[7], \S4.6.3, Eq.~27. Reward implementation~[16].}
+
+\clearpage
+\sheet{5. Selection and evaluation}{How we decided which model to test}
+\sub{Development protocol}
+\begin{itemize}
+  \item \textbf{Screening.} Train five reward settings for \(655{,}360\) transitions per seed on seeds 401--403. Assess each arm on the same 168 development cases. Save the best checkpoint from each run~[14,15].
+  \item \textbf{Confirmation.} Retrain control and the strongest challenger from scratch on seeds 501--503, at \(1{,}409{,}024\) transitions per seed. Evaluate each run six times on the same separate panel of 252 cases. Rank checkpoints by capture rate, then lower mean time with timeouts counted at 50 s. Average the best checkpoint scores across seeds to select the configuration~[8,13,15].
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Extra reward & Screen mean & Confirm 501 & Confirm 502 & Confirm 503 \\
+\midrule
+Control (\(w=0\)) & 72.4\% & 68.3\% & 81.0\% & 84.9\% \\
+\(0.5\) s & 75.6\% & 86.1\% & 80.2\% & 13.5\% \\
+\(1.0\) s & 64.5\% & \multicolumn{3}{c}{Screening only} \\
+\(1.5\) s & 68.7\% & \multicolumn{3}{c}{Screening only} \\
+\(2.0\) s & 55.2\% & \multicolumn{3}{c}{Screening only} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Selection.} Confirmation averaged \(78.0\%\) for control and \(59.9\%\) for the \(0.5\)-second variant. Control seed 503 had the highest validation capture rate within the winning configuration, \(214/252\), at \(1{,}409{,}024\) transitions. The \(0.5\)-second variant had the best individual confirmation score (\(217/252\)), alongside a low-scoring seed. We selected by the mean across runs~[15].
+  \item \textbf{Locked test.} Save model hashes and the test-manifest hash before evaluation. Test both baselines and all three winning-control seeds on the same \(5\) behaviors \(\times 7\) starts \(\times 3\) caps \(\times 5\) cases \(=525\) attempts per controller. Include the figure-eight, held out for this run. Report the reward comparison from validation, since the challenger was evaluated there~[13,15].
+\end{itemize}
+\sub{Evaluation metrics [11,16]}
+\[
+ \widehat P_{\mathrm{cap}}=\frac{\sum_{i=1}^{N} c_i}{N},
+ \qquad T_{\mathrm{med,cap}}=\operatorname{median}\{T_i:c_i=1\}.
+\]
+\begin{symbolkey}
+\(N,i\) & Number of attempts and index of one attempt. \\
+\(c_i,T_i\) & Capture indicator (one for capture) and elapsed time in seconds. \\
+\(\widehat P_{\rm cap}\) & Capture fraction across all attempts. \\
+\(T_{\rm med,cap}\) & Median elapsed time among successful attempts. Undefined with zero captures. \\
+\end{symbolkey}
+\begin{itemize}
+  \item Report the mean and median of successful times with the capture counts. The validation tiebreak uses the mean of all attempts with timeouts counted at \(50\) seconds~[15,16].
+\end{itemize}
+\src{Course Model Evaluation lecture, p.~5 [13]. Assignment 3, p.~2 [14], for matched comparisons. Eimer et al.~[8] for separating tuning and confirmation seeds. Run files [15] include \code{protocol.json}, \code{selection.json}, and \code{frozen.json}.}
+
+\clearpage
+\sheet{5a. Why the seeds and files are separated}{From a fair reward comparison to reproducible test rows}
+\sub{What a seed represents}
+\begin{itemize}
+  \item \textbf{One seed, one fresh learning run.} The seed controls policy initialization and exploration sampling. The simulator derives independent worker streams and the case sequence from that run seed. Seeds 501, 502, and 503 all fit the same control reward and architecture when comparing the final models~[15,16].
+  \item \textbf{Match seeds within a phase.} Every competing setting gets the same list of seeds and transition budget. This reduces accidental differences from initialization and scenario generation. Training trajectories can still diverge once the policies learn different actions~[8,16].
+  \item \textbf{Use new seeds for confirmation.} A setting can appear strong on a small screening sample. Retraining both finalists with fresh seeds and a distinct validation panel tests whether the screening result repeats. Eimer et al.\ give the rationale for separating tuning and assessment seeds. We chose the budgets and seed counts for this project~[8,15].
+  \item \textbf{Two separate sources of variation.} The 525 scenarios measure how the already trained policies handle different chases. The three training runs show how outcomes change with retraining. A larger test panel gives coverage of cases and still leaves uncertainty across training seeds~[9,15].
+\end{itemize}
+\sub{How the final evidence is assembled}
+\begin{itemize}
+  \item \code{train\_final\_ppo.run} writes distinct scenario manifests, launches the screening and confirmation jobs, and selects using the saved checkpoint scores. It writes \code{selection.json} and freezes the chosen model, all three retained checkpoint hashes, source hashes, and the test manifest hash in \code{frozen.json}~[15,16].
+  \item The evaluation worker checks the frozen files, loads the requested policy, and groups cases by cap. \code{play\_cases} sends current observations to each controller, advances each unfinished episode, and logs a terminal row. The report joins the five controllers' rows into \code{test\_episodes.csv}~[15,16].
+  \item \textbf{Why score by capture?} The reward varies across experimental settings, so shaped return would mix quality and reward definition. Checkpoint rank uses mean capture across behaviors, then lower mean time with timeouts counted at \(50\) s. The behavior groups are balanced, so average behavior capture and pooled capture agree on these panels~[15,16].
+  \item The notebook verifies case matching and source hashes, then builds tables from the saved episode rows. It also reruns a locked scenario for greedy, predictive, and selected PPO as an implementation check~[15,16].
+\end{itemize}
+
+\clearpage
+\sheet{6. Test results}{Reliability, speed, and variability}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Controller & Captures & Capture rate & Mean* & Median* & All-case mean \\
+\midrule
+Greedy & 314/525 & 59.8\% & 18.75 & 17.27 & 31.31 \\
+Predictive & 392/525 & 74.7\% & 12.18 & 11.05 & 21.76 \\
+PPO 501 & 394/525 & 75.0\% & 21.37 & 20.58 & 28.51 \\
+PPO 502 & 454/525 & 86.5\% & 17.75 & 16.75 & 22.11 \\
+\textbf{PPO 503 (selected)} & 472/525 & 89.9\% & 17.19 & 17.10 & 20.51 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Times are in seconds. *Mean and median include only successful captures. The all-case mean counts every timeout as \(50\) s.}
+\[
+\overline T_{\mathrm{success}}=\frac{\sum_i c_iT_i}{\sum_i c_i},
+\qquad \overline T_{\mathrm{all}}=\frac{1}{N}\sum_i T_i.
+\]
+\begin{itemize}
+  \item \textbf{Main result.} The selected PPO captured 80 more cases than predictive, a \(15.2\)-percentage-point gain. All three PPO seeds captured more overall than predictive, with a \(14.9\)-point spread between the lowest and highest PPO scores~[15].
+  \item \textbf{Speed tradeoff.} Predictive's median was \(6.05\) s shorter among each controller's own successes. On the \(382\) scenarios captured by both, predictive was faster in \(318\), selected PPO in \(63\), and one tied. The median paired difference, PPO time minus predictive time, was about \(3.0\) s. This paired comparison covers shared successes~[15].
+\end{itemize}
+\sub{Where the comparison changes}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Captures by pursuer cap & \(0.20\) & \(0.17\) & \(0.15\) \\
+\midrule
+Predictive & \(166/175\) & \(124/175\) & \(102/175\)\\
+PPO 501 & \(152/175\) & \(152/175\) & \(90/175\)\\
+PPO 502 & \(175/175\) & \(173/175\) & \(106/175\)\\
+PPO 503 & \(174/175\) & \(175/175\) & \(123/175\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item At the hardest cap, seed 501 captured fewer cases than predictive, \(90\) versus \(102\). Report the speed-cap breakdown alongside the aggregate.
+  \item Across caps, the selected PPO captured \(90/105\) smooth-away cases versus predictive's \(47/105\). Both captured \(105/105\) directional-weave and \(105/105\) figure-eight cases. The held-out figure-eight therefore shows transfer in this benchmark but offers no capture-count separation between those two controllers~[15].
+  \item \textbf{Plots to use.} Show the saved confirmation learning curves to illustrate checkpoint selection, then plot test capture fraction by speed cap. Put the conditional successful capture times next to the capture counts or on a separate axis.
+\end{itemize}
+\src{Latest \code{prediction-horizons} run [15]. All tables derive from \code{test\_episodes.csv}. The all-case mean includes every attempt and provides a descriptive measure combining speed and misses.}
+
+\clearpage
+\sheet{6a. Capture rates and time by condition}{Additional metrics computed from the saved test episodes}
+\sub{Capture rate by evader behavior}
+Each controller faced \(105\) cases per behavior, pooled across the three pursuer caps. Figure-eight was held out of training and selection for this run~[15].
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evader & Greedy & Predictive & Selected PPO \\
+\midrule
+Smooth-away & 8.6\% & 44.8\% & 85.7\% \\
+Inner-perimeter & 42.9\% & 59.0\% & 79.0\% \\
+Circle & 47.6\% & 69.5\% & 84.8\% \\
+Directional weave & 100.0\% & 100.0\% & 100.0\% \\
+Figure-eight (held out) & 100.0\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Typical successful time by pursuer cap}
+Each cell shows the median successful time in seconds and its capture count out of \(175\). The evader's nominal cap is \(0.20\) units/s~[15].
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pursuer cap & Greedy & Predictive & Selected PPO \\
+\midrule
+0.20 units/s & 17.35 (149/175) & 10.83 (166/175) & 16.07 (174/175) \\
+0.17 units/s & 17.00 (89/175) & 11.20 (124/175) & 17.80 (175/175) \\
+0.15 units/s & 17.57 (76/175) & 11.05 (102/175) & 17.65 (123/175) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Where capture changed most.} Smooth-away accounts for 43 of the selected PPO's 80 additional net captures over predictive. Directional weave and figure-eight already reach the capture ceiling for these controllers. They still differ in elapsed time~[15].
+  \item \textbf{Why count alongside time?} At the slowest cap, the selected PPO's median describes \(123\) captures while predictive's median describes \(102\). A paired time comparison isolates shared successes. Capture rate and capped time still account for misses.
+  \item \textbf{Speed cap is a constraint.} The evader's realized speed depends on the script, acceleration, and turns. A lower pursuer cap can still permit capture when route geometry gives the pursuer a shorter path. The cap alone cannot predict whether an individual chase is catchable~[15,16].
+\end{itemize}
+\src{Recomputed from \code{test\_episodes.csv} [15]. These values complement the notebook's capture-by-cap plot and paired analysis.}
+
+\clearpage
+\sheet{6b. Paired outcomes and failure diagnostics}{Which test cases changed and how near misses were counted}
+\sub{Head-to-head on the same 525 cases}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Selected PPO captured & Selected PPO timed out \\
+\midrule
+Predictive captured & 382 & 10 \\
+Predictive timed out & 90 & 43 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Why pair?} Both policies face the same case identifier, behavior, start, and speed cap. The off-diagonal cells show which controller succeeded when the other timed out. The net gain is \(90-10=80\) captures for the selected PPO~[15].
+  \item \textbf{Paired timing.} On the \(382\) joint captures, the median of PPO time minus predictive time is \(3.025\) s. Predictive is faster in \(318\), PPO in \(63\), and one ties. These times answer a question about shared successes. The capture table accounts for the remaining \(143\) cases~[15].
+\end{itemize}
+\sub{Failure counts among misses}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Controller & Never close & Close without capture & Close-pass retreat & Misses \\
+\midrule
+Greedy & 172 & 14 & 25 & 211 \\
+Predictive & 116 & 3 & 14 & 133 \\
+\textbf{PPO 503 (selected)} & 15 & 13 & 25 & 53 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Definitions.} A close pass begins when the gap is shrinking and reaches \(0.09\) units or less. A later retreat to \(0.15\) units or more flags a close-pass retreat. Other misses split into a minimum gap at most \(0.09\) units and a minimum gap above \(0.09\)~[16].
+  \item \textbf{Interpretation.} Selected PPO had fewer misses that never came close than predictive, and more close-pass retreats in absolute count. These are trajectory diagnostics. Momentum, a target turn, or wall interactions can all cause separation after a close approach. The counts alone cannot identify the cause~[15,16].
+  \item \textbf{Where to look next.} The CSV includes minimum gap, a between-step minimum-gap diagnostic, wall hits, and stalls. The simulator decides capture from the gap at the step boundary. The between-step diagnostic is useful for investigating near misses~[15,16].
+\end{itemize}
+
+\clearpage
+\sheet{7. Discussion and Q\&A}{Claims the data supports and questions to be ready for}
+\begin{itemize}
+  \item \textbf{Why can PPO gain when its speed cap is lower?} In a bounded arena, turns and route geometry give the pursuer chances to cut across a path. The speed cap limits motion, while the evader may travel below it. Show a replay where a controller reaches the path ahead of the evader before attributing an individual capture to that maneuver.
+  \item \textbf{Did the forecast reward fail?} It performed well for some runs and was sensitive to the setting and seed. Control won the confirmation rule~[15]. Our evidence concerns the tested weights, horizons, and simulator. A new comparison would be needed to isolate the shared forecast input.
+  \item \textbf{What counts as overshoot?} The implementation logs a close pass after the distance closes into \(0.09\) units, then counts a retreat when it grows to at least \(0.15\)~[16]. A retreat can result from pursuer momentum, an evader maneuver, or boundary interaction. Use the replay and velocity trace to distinguish them.
+  \item \textbf{How strong is the generalization claim?} We have fresh scenario seeds and one behavior held out of training and selection for this run. The three confirmation runs give a first measure of training variability~[9,15]. More independent training seeds answer how reliably retraining works. More held-out behaviors answer how broadly the policy transfers.
+  \item \textbf{Relation to class.} Be ready to define action, reward, return, episode, and discount. Explain the critic using a temporal-difference error. Use the course evaluation split to explain why the test suite was opened after selection~[4,12,13].
+\end{itemize}
+\clearpage
+\sheet{8. Reproducibility and the recorded demo}{Reading the code and explaining what is shown}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
+\toprule
+File or entry point & Responsibility \\
+\midrule
+\code{helpers/environment.py}, \code{experiment\_env.py} & Motion, walls, contact tests, shaped reward, and scaled inputs. \\
+\code{helpers/start\_scenarios.py}, \code{scripted\_scenarios.py} & Seeded cases, evader scripts, and batched scenario playback. \\
+\code{helpers/baselines.py}, \code{train\_speed\_sweep.py} & Greedy and predictive control, cap adapter, and final observation. \\
+\code{helpers/train\_final\_ppo.py}, \code{experiment.py} & Sweep, callbacks, model selection, frozen evaluation, and reports. \\
+\code{helpers/record\_full.py}, \code{fast\_render.py} & Replay orchestration and video frames from simulated trajectories. \\
+\code{project.ipynb} & Data and method explanation, artifact checks, metrics, plots, recordings, matched replay. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{What the video demonstrates}
+\begin{itemize}
+  \item \textbf{Curated test replay.} Five cases, \(3{:}13\) at real-time speed, one case per test behavior at \(0.17\) units/s and opposite-end starts. Greedy misses in smooth-away while predictive and PPO capture. In directional weave all three capture and the selected PPO arrives first. These are specific cases from the locked test~[15,16].
+  \item \textbf{Full validation replay.} The same three displayed controllers replay all \(252\) checkpoint-selection cases. Accelerated replays use \(4\times\) speed, with \(16\times\) timeout-only tails. Changing playback speed leaves the simulated episode and outcomes intact~[15,16].
+  \item \textbf{How it is made.} The recorder reloads the saved checkpoints and manifests, simulates each chase to its actual ending, and renders the saved positions. The final frames show capture or timeout. Plotting and video creation run separately from PPO updates~[16].
+\end{itemize}
+\sub{What a reader can reproduce}
+\begin{itemize}
+  \item Running the notebook uses the bundled checkpoints by default. It verifies the test manifest, models, and frozen implementation, recreates tables and plots, and reruns one matched case. A full rerun is a separate training operation at the budgets above~[15,16].
+  \item The lean submission includes the two validation manifests, test manifest, protocol, selection scores, learning curve, episode and condition CSVs, three frozen models, selected checkpoint config, and two videos. The working project retains full trial logs for deeper inspection~[15].
+\end{itemize}
+
+\clearpage
+\sheet{References and evidence\label{refs}}{Papers, course materials, and project files}
+{\small\raggedright
+\begin{itemize}[itemsep=.23em]
+  \item[{[1]}] N.\ A.\ Shneydor, \href{https://doi.org/10.1533/9781782420590}{\emph{Missile Guidance and Pursuit}}, 1998, Ch.\ 3. Classical pursuit background.
+  \item[{[2]}] C.\ de Souza Jr.\ et al., \href{https://arxiv.org/html/2010.08193}{\emph{Decentralized Multi-Agent Pursuit Using Deep Reinforcement Learning}}, 2021, \S\S IV--VI. Related pursuit benchmark using TD3 and experiments varying the number of pursuers and relative speed.
+  \item[{[3]}] J.\ Schulman et al., \href{https://arxiv.org/pdf/1707.06347}{\emph{Proximal Policy Optimization Algorithms}}, 2017, \S\S3 and 5, Eq.~7.
+  \item[{[4]}] J.\ Schulman et al., \href{https://arxiv.org/pdf/1506.02438}{\emph{High-Dimensional Continuous Control Using Generalized Advantage Estimation}}, ICLR 2016, \S3.
+  \item[{[5]}] \href{https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html}{Stable-Baselines3 2.6.0 PPO documentation}. Library interface and implementation.
+  \item[{[6]}] A.\ Y.\ Ng, D.\ Harada, and S.\ Russell, \href{https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf}{\emph{Policy Invariance Under Reward Transformations}}, ICML 1999.
+  \item[{[7]}] Xu et al., \href{https://www.mdpi.com/2504-446X/9/9/636}{\emph{A DRL Framework for Autonomous Pursuit-Evasion}}, 2025, \S4.6.3, Eq.~27. Kinematic prediction as reward inspiration.
+  \item[{[8]}] T.\ Eimer, M.\ Lindauer, and R.\ Raileanu, \href{https://proceedings.mlr.press/v202/eimer23a.html}{\emph{Hyperparameters in Reinforcement Learning and How To Tune Them}}, ICML 2023.
+  \item[{[9]}] R.\ Agarwal et al., \href{https://proceedings.neurips.cc/paper_files/paper/2021/file/f514cec81cb148559cf475e7426eed5e-Paper.pdf}{\emph{Deep Reinforcement Learning at the Edge of the Statistical Precipice}}, NeurIPS 2021, \S\S1 and 4. Interpretation across independent runs.
+  \item[{[10]}] DigiPen, \emph{CS 373/573 Machine Learning II Course Project, Fall 2026}, pp.~3--5. Submission and presentation requirements.
+  \item[{[11]}] Group 2, \emph{Learning to Intercept an Evader in 2D}, proposal, p.~1. Question, baselines, and evaluation plan.
+  \item[{[12]}] CS573 RL Lectures 1--2. \emph{Introduction to RL}, pp.~8, 14--15, and 21. \emph{MDP and Bellman Equations}, pp.~13 and 18.
+  \item[{[13]}] CS373/CS573, \emph{Model Evaluation}, p.~5. Train, validation, and test split.
+  \item[{[14]}] CS373/CS573, \emph{Assignment 3: Reinforcement Learning}, p.~2. Matched settings for the learning-rate comparison.
+  \item[{[15]}] Group 2, \code{runs/prediction-horizons/}. Protocol, frozen manifest, selection scores, settings, episode CSV, learning curves, and recordings.
+  \item[{[16]}] Group 2 source code. Simulator and evaders in \code{environment.py}, \code{experiment\_env.py}, and \code{scripted\_scenarios.py}. Baselines in \code{baselines.py}. Training and evaluation in \code{experiment.py}, \code{train\_speed\_sweep.py}, and \code{train\_final\_ppo.py}.
+\end{itemize}
+}
+\end{document}
