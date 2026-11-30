@@ -10,10 +10,82 @@ CJ Osborne · Danny Son · Camila Basualdo Cibils · Kjell Gunnar Trimbo-Forthun
 
 Open the downloaded HTML in a browser to play both recordings inside the presentation.
 
+<details>
+<summary>Load and verify the frozen run</summary>
+
+```python
+from pathlib import Path
+import os
+import subprocess
+import sys
+
+RUN_DIRECTORY = "runs/prediction-horizons"
+TRAIN_FROM_SCRATCH = False
+RECORD_FULL = False
+
+project = Path.cwd()
+helpers = project / "helpers"
+if not (helpers / "train_final_ppo.py").is_file():
+    raise FileNotFoundError("Open the notebook from the extracted project folder.")
+if str(helpers) not in sys.path:
+    sys.path.insert(0, str(helpers))
+run = (project / RUN_DIRECTORY).resolve()
+
+
+def run_script(script, *arguments):
+    command = [sys.executable, "-u", "-B", str(helpers / script), *map(str, arguments)]
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          cwd=project, env=env, encoding="utf-8", errors="replace") as process:
+        try:
+            for line in process.stdout:
+                print(line, end="", flush=True)
+        except KeyboardInterrupt:
+            process.terminate()
+            raise
+        if process.wait():
+            raise subprocess.CalledProcessError(process.returncode, command)
+
+
+if TRAIN_FROM_SCRATCH:
+    if run.exists():
+        raise FileExistsError(f"Training requires an unused RUN_DIRECTORY: {run}")
+    run_script("train_final_ppo.py", "run", run, "--horizon-sweep")
+
+import hashlib
+import json
+
+from IPython.display import Image, Video, display
+import matplotlib.pyplot as plt
+import pandas as pd
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+# Verify the frozen test cases, checkpoints, and implementation before analysis.
+protocol = read_json(run / "protocol.json")
+frozen = read_json(run / "frozen.json")
+selection = read_json(run / "selection.json")
+manifest = read_json(run / "test_manifest.json")
+assert digest(run / "test_manifest.json") == frozen["test_manifest"]
+for folder, expected in frozen["models"].items():
+    assert digest(run / folder / "best.zip") == expected, folder
+frozen_core = ('baselines.py', 'curriculum.py', 'demo.py', 'environment.py', 'evader_paths.py', 'experiment.py', 'experiment_env.py', 'fast_render.py', 'replay_clean_evaders.py', 'report.py', 'runtime.py', 'scripted_scenarios.py', 'start_scenarios.py', 'train_clean_evaders.py', 'train_final_ppo.py', 'train_speed_sweep.py')
+for filename in frozen_core:
+    assert digest(helpers / filename) == frozen["source"][filename], filename
+verification_summary = (f"Verified {len(frozen_core)} training/evaluation source files, "
+      f"{len(frozen['models'])} checkpoints, and {len(manifest)} test scenarios.")
+```
+
+</details>
+
 ## 1. One arena, three speed caps
 
-- **Arena.** $3\times3$ units, $0.05$ s per step, capture within $0.03$ units, timeout at $50$ s.
-- **Speed caps.** Pursuer $0.20$, $0.17$, or $0.15$ units/s. Evader nominal cap $0.20$. Acceleration limits are $0.20$ and $0.30$ units/s², respectively.
+- **Arena.** $`3\times3`$ units, $`0.05`$ s per step, capture within $`0.03`$ units, timeout at $`50`$ s.
+- **Speed caps.** Pursuer $`0.20`$, $`0.17`$, or $`0.15`$ units/s. Evader nominal cap $`0.20`$. Acceleration limits are $`0.20`$ and $`0.30`$ units/s², respectively.
 - **Variation.** Seven start groups and one behavior per chase. Smooth-away reacts. Perimeter, circle, and weave follow fixed scripts. Figure-eight is held out for this run.
 - **PPO inputs.** 19 features from current motion, gap, closing speed, half-second projection, radius, cap, and time remaining. The script and phase are hidden.
 - **Action.** 2D acceleration. Momentum carries across steps, and wall contact reverses the impacted velocity component [1].
@@ -28,7 +100,7 @@ Open the downloaded HTML in a browser to play both recordings inside the present
 
 | Features | Count | How they are prepared |
 |:--|--:|:--|
-| Both positions and velocities | 8 | Map positions to $[-1,1]$ and divide velocity components by $0.20$. |
+| Both positions and velocities | 8 | Map positions to $`[-1,1]`$ and divide velocity components by $`0.20`$. |
 | Relative position and velocity, gap, closing speed | 6 | Scale relative motion by arena width or speed scale. Scale gap by arena diagonal. Closing speed tells whether the gap is shrinking. |
 | Half-second projected relative position | 2 | Extrapolate current relative motion, divide by arena width, and clip. |
 | Time remaining, radius, pursuer cap | 3 | Scale by the episode length or a fixed reference value. |
@@ -42,17 +114,17 @@ Open the downloaded HTML in a browser to play both recordings inside the present
 - **Predictive.** Solve for a meeting time assuming constant evader velocity. Aim at its projected position [2].
 - **PPO.** Choose acceleration using a policy learned in simulation. All controllers share movement and capture rules.
 
-$$
+```math
 \|\mathbf p_e-\mathbf p_p+\tau\mathbf v_e\|_2=v_{p,\max}\tau,
 \qquad \widehat{\mathbf p}_e=\mathbf p_e+\tau\mathbf v_e.
-$$
+```
 
 | Symbol | Meaning |
 |:--|:--|
-| $\mathbf p_e,\mathbf p_p$ | Evader and pursuer positions |
-| $\mathbf v_e$ | Current evader velocity |
-| $v_{p,\max}$ | Pursuer speed cap |
-| $\tau,\widehat{\mathbf p}_e$ | Meeting time and projected aim point |
+| $`\mathbf p_e,\mathbf p_p`$ | Evader and pursuer positions |
+| $`\mathbf v_e`$ | Current evader velocity |
+| $`v_{p,\max}`$ | Pursuer speed cap |
+| $`\tau,\widehat{\mathbf p}_e`$ | Meeting time and projected aim point |
 
 - The predictive baseline uses the earliest nonnegative solution, capped at 3 s. It falls back to 0.5 s and clips the aim point to the arena.
 
@@ -69,19 +141,19 @@ $$
 - One PPO update uses **2,048 fresh transitions** and ten passes in minibatches of 128. PPO clips the policy objective [3–5].
 - **Control:** capture bonus, step cost, and feedback from the distance potential [6].
 
-$$
+```math
 r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 \gamma\Phi(s_{t+1})-\Phi(s_t),\qquad
 \Phi(s)=-2d(s).
-$$
+```
 
 | Symbol | Meaning |
 |:--|:--|
-| $r_t$ | Reward for this step |
-| $\mathbf 1_{\mathrm{capture}}$ | One on capture, zero otherwise |
-| $s_t,s_{t+1}$ | State before and after the action |
-| $d(s),\gamma$ | Gap and discount ($0.9985$) |
-| $\Phi$ | Distance potential. Successor potential is zero at capture or timeout. |
+| $`r_t`$ | Reward for this step |
+| $`\mathbf 1_{\mathrm{capture}}`$ | One on capture, zero otherwise |
+| $`s_t,s_{t+1}`$ | State before and after the action |
+| $`d(s),\gamma`$ | Gap and discount ($`0.9985`$) |
+| $`\Phi`$ | Distance potential. Successor potential is zero at capture or timeout. |
 
 - **Horizon variants:** add forecast-based reward feedback at **0.5, 1.0, 1.5, or 2.0 s** [6,7].
 - **Same input for all five:** a half-second forecast feature. The sweep tests the extra reward.
@@ -89,7 +161,7 @@ $$
 ### Why train with this reward?
 
 - A capture-only reward can be rare early in training. Distance shaping gives feedback before the first capture, while the step cost favors quicker chases.
-- **Worked step.** If the gap shrinks from $0.30$ to $0.25$ units, the shaping contribution is about $+0.101$. After the step cost, that non-capture step earns about $+0.091$.
+- **Worked step.** If the gap shrinks from $`0.30`$ to $`0.25`$ units, the shaping contribution is about $`+0.101`$. After the step cost, that non-capture step earns about $`+0.091`$.
 - **Why look ahead?** A closing chaser can still overshoot. A short relative-motion forecast may reward an approach that leaves the chaser well positioned. An imminent turn or wall contact can make the extrapolation unreliable [6,7].
 - **What changed in the sweep?** The reward forecast horizon. Physics, observations, learning rate, and the training budget within each phase stayed matched.
 
@@ -105,9 +177,51 @@ $$
 - The winning setting has the highest mean across confirmation seeds. Its top checkpoint becomes the demo policy [1,8].
 - Test cases match across controllers: five behaviors × seven starts × three caps × five cases.
 
+<details>
+<summary>Check the splits and summarize validation</summary>
+
+```python
+def development_panel(phase):
+    return pd.DataFrame(read_json(run / phase / "development_manifest.json")["checkpoints"])
+
+
+screen_cases = development_panel("screen")
+confirm_cases = development_panel("confirm")
+test_cases = pd.DataFrame(manifest)
+panels = (screen_cases, confirm_cases, test_cases)
+assert tuple(map(len, panels)) == (168, 252, 525)
+for panel, repeats in zip(panels, (2, 3, 5), strict=True):
+    strata = panel.groupby(["behavior", "start_group", "pursuer_cap"]).size()
+    assert (strata == repeats).all()
+    assert set(panel["start_group"]) == set(protocol["starts"])
+    assert set(panel["pursuer_cap"]) == set(protocol["caps"])
+    assert not panel.duplicated(["seed", "pursuer_cap"]).any()
+# The scenario seed namespaces must be disjoint across development and test.
+seed_sets = [set(panel["seed"]) for panel in panels]
+assert all(seed_sets[i].isdisjoint(seed_sets[j]) for i, j in ((0, 1), (0, 2), (1, 2)))
+assert set(screen_cases["behavior"]) == set(confirm_cases["behavior"]) == set(protocol["familiar"])
+assert set(test_cases["behavior"]) == {*protocol["familiar"], protocol["unseen"]}
+assert protocol["sealed_test"] == frozen["test_manifest"]
+assert selection["checkpoint"] == frozen["selected"]
+
+
+def validation_table(phase, seeds):
+    values = {setting: [100 * row["macro_capture"] for row in rows]
+              for setting, rows in selection[phase].items()}
+    table = pd.DataFrame.from_dict(values, orient="index", columns=[str(seed) for seed in seeds])
+    return table.assign(Mean=table.mean(axis=1))
+
+
+screen = validation_table("screening", protocol["screen_seeds"])
+confirmation = validation_table("confirmation", protocol["confirm_seeds"])
+display(confirmation.style.format("{:.1f}").set_caption("Confirmation capture rate (%)"))
+```
+
+</details>
+
 **Confirmation capture rate (%)**
 
-|  | 501 | 502 | 503 | Mean |
+| Setting | 501 | 502 | 503 | Mean |
 | --- | --- | --- | --- | --- |
 | control | 68.3 | 81.0 | 84.9 | 78.0 |
 | horizon-1 | 86.1 | 80.2 | 13.5 | 59.9 |
@@ -121,6 +235,31 @@ $$
 - The table above averages each seed’s **best checkpoint**. Its mean can differ from the last point on the curve.
 - The matched settings and disjoint panels keep the model-selection decision separate from the held-out comparison.
 
+<details>
+<summary>Plot confirmation learning curves</summary>
+
+```python
+history = pd.read_csv(run / "confirm_learning_curves.csv")
+# Each saved point is a score on the same 252 confirmation scenarios.
+history["setting"] = history["run"].str.rsplit("-", n=2).str[0].str.removeprefix("ppo-")
+settings = ["control", next(setting for setting in selection["confirmation"] if setting != "control")]
+fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.35), layout="constrained", sharey=True)
+for ax, setting, color in zip(axes, settings, ("#126849", "#2563a6"), strict=True):
+    points = history.loc[history["setting"].eq(setting)].sort_values("steps")
+    for _, trace in points.groupby("run"):
+        ax.plot(trace["steps"] / 1_000_000, 100 * trace["capture"], color=color, alpha=0.32)
+    average = points.groupby("steps")["capture"].mean()
+    ax.plot(average.index / 1_000_000, 100 * average, color=color, marker="o", linewidth=2.5)
+    label = "Control" if setting == "control" else f"{protocol['settings'][setting][-1]:g} s forecast reward"
+    ax.set(title=label, xlabel="Training transitions (millions)", ylim=(0, 100))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.22)
+axes[0].set_ylabel("Validation capture rate (%)")
+plt.show()
+```
+
+</details>
+
 ![Capture rate across six validation checkpoints for control and the half-second reward](readme-assets/confirmation-curve.png)
 
 ## 5. PPO caught the evader more often on the locked test
@@ -129,14 +268,75 @@ $$
 - **Mean and median time:** successful captures only. The median describes a typical success.
 - **Paired timing:** compare times only on cases both controllers captured.
 
-|  | Captures | Attempts | Capture (%) | Mean successful time (s) | Median successful time (s) |
+<details>
+<summary>Check matched cases and compute overall metrics</summary>
+
+```python
+episodes = pd.read_csv(run / "test_episodes.csv")
+case_key = ["behavior", "start_group", "scenario_seed", "pursuer_cap"]
+names = ["Greedy", "Predictive", *(Path(folder).name for folder in frozen["models"])]
+labels = {name: name for name in names[:2]} | {
+    name: f"PPO {name.rsplit('-', 2)[1]}" + (" (selected)" if name == frozen["selected"] else "")
+    for name in names[2:]
+}
+groups = {name: rows.reset_index(drop=True) for name, rows in episodes.groupby("method")}
+manifest_cases = pd.DataFrame(manifest)[["behavior", "start_group", "seed", "pursuer_cap"]]
+manifest_cases = manifest_cases.rename(columns={"seed": "scenario_seed"})
+assert len(manifest_cases.drop_duplicates()) == len(manifest_cases) == 525
+assert set(groups) == set(names)
+assert pd.api.types.is_bool_dtype(episodes["captured"])
+assert episodes["time"].between(0.05, 50).all()
+assert episodes.loc[~episodes["captured"], "time"].eq(50).all()
+# Check each controller against the same manifest before combining scores.
+for name in names:
+    pd.testing.assert_frame_equal(groups[name][case_key], manifest_cases, check_dtype=False)
+
+def results(rows, by):
+    totals = rows.groupby(by)["captured"].agg(captures="sum", attempts="size")
+    totals["capture_pct"] = 100 * totals["captures"] / totals["attempts"]
+    totals["mean_success_s"] = rows.loc[rows["captured"]].groupby(by)["time"].mean()
+    totals["median_success_s"] = rows.loc[rows["captured"]].groupby(by)["time"].median()
+    return totals
+
+overall = results(episodes, ["method"]).reindex(names)
+
+display(overall.rename(index=labels, columns={
+    "captures": "Captures", "attempts": "Attempts", "capture_pct": "Capture (%)",
+    "mean_success_s": "Mean successful time (s)",
+    "median_success_s": "Median successful time (s)"
+}).style.format({"Capture (%)": "{:.1f}", "Mean successful time (s)": "{:.2f}", "Median successful time (s)": "{:.2f}"}, na_rep="—"))
+```
+
+</details>
+
+| method | Captures | Attempts | Capture (%) | Mean successful time (s) | Median successful time (s) |
 | --- | --- | --- | --- | --- | --- |
-| method |  |  |  |  |  |
 | Greedy | 314 | 525 | 59.8 | 18.75 | 17.27 |
 | Predictive | 392 | 525 | 74.7 | 12.18 | 11.05 |
 | PPO 501 | 394 | 525 | 75.0 | 21.37 | 20.58 |
 | PPO 502 | 454 | 525 | 86.5 | 17.75 | 16.75 |
 | PPO 503 (selected) | 472 | 525 | 89.9 | 17.19 | 17.10 |
+
+<details>
+<summary>Plot capture rate by speed cap</summary>
+
+```python
+by_cap = results(episodes, ["method", "pursuer_cap"])["capture_pct"].unstack("method")
+colors = ["#64748b", "#2563a6", "#79a88e", "#438a73", "#126849"]
+fig, ax = plt.subplots(figsize=(9.5, 3.9), layout="constrained")
+for name, color in zip(names, colors, strict=True):
+    emphasized = name in ("Predictive", frozen["selected"])
+    ax.plot(by_cap.index, by_cap[name], color=color, label=labels[name], marker="o",
+            lw=3 if emphasized else 1.7, linestyle="-" if emphasized else "--")
+ax.set(title="Capture rate by pursuer speed cap", xlabel="Pursuer speed cap (units/s)",
+       ylabel="Capture rate (%)", ylim=(0, 107), xticks=by_cap.index)
+ax.grid(axis="y", alpha=0.22)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(loc="lower right", ncol=2, frameon=False, title="175 attempts per cap and controller")
+plt.show()
+```
+
+</details>
 
 ![Test capture rate by pursuer speed cap for all five tested controllers](readme-assets/capture-by-speed-cap.png)
 
@@ -145,9 +345,42 @@ $$
 - **Behavior:** 105 attempts per controller, across all caps.
 - **Speed cap:** 175 attempts per controller. Timing uses successes only.
 
+<details>
+<summary>Summarize behavior and speed conditions</summary>
+
+```python
+reference_methods = ["Greedy", "Predictive", frozen["selected"]]
+reference = episodes.loc[episodes["method"].isin(reference_methods)]
+
+
+def condition_table(group, value):
+    stats = results(reference, [group, "method"])
+    formatted = {}
+    for (condition, method), row in stats.iterrows():
+        score = row[value]
+        if pd.isna(score):
+            metric = "—"
+        elif value == "capture_pct":
+            metric = f"{score:.1f}%"
+        else:
+            metric = f"{score:.2f} s"
+        count = f"{int(row['captures'])}/{int(row['attempts'])}"
+        formatted.setdefault(condition, {})[labels[method]] = f"{metric} ({count})"
+    return pd.DataFrame.from_dict(formatted, orient="index").reindex(columns=[labels[m] for m in reference_methods])
+
+
+by_behavior = condition_table("behavior", "capture_pct").rename(index={"figure-eight": "figure-eight (held out)"})
+display(by_behavior.style.set_caption("Capture rate by evader behavior (captures / attempts)"))
+by_speed = condition_table("pursuer_cap", "median_success_s").sort_index(ascending=False)
+by_speed.index = [f"{speed:.2f} units/s" for speed in by_speed.index]
+display(by_speed.style.set_caption("Median successful time by pursuer cap (captures / attempts)"))
+```
+
+</details>
+
 **Capture rate by evader behavior (captures / attempts)**
 
-|  | Greedy | Predictive | PPO 503 (selected) |
+| Condition | Greedy | Predictive | PPO 503 (selected) |
 | --- | --- | --- | --- |
 | circle | 47.6% (50/105) | 69.5% (73/105) | 84.8% (89/105) |
 | directional-weave | 100.0% (105/105) | 100.0% (105/105) | 100.0% (105/105) |
@@ -157,7 +390,7 @@ $$
 
 **Median successful time by pursuer cap (captures / attempts)**
 
-|  | Greedy | Predictive | PPO 503 (selected) |
+| Condition | Greedy | Predictive | PPO 503 (selected) |
 | --- | --- | --- | --- |
 | 0.20 units/s | 17.35 s (149/175) | 10.82 s (166/175) | 16.07 s (174/175) |
 | 0.17 units/s | 17.00 s (89/175) | 11.20 s (124/175) | 17.80 s (175/175) |
@@ -169,10 +402,37 @@ $$
 - **Weave and figure-eight reached a ceiling.** Both methods captured every case on these paths. Figure-eight is useful evidence for one held-out script, with little ability to distinguish capture reliability here.
 - **The harder cap exposed seed variation.** At 0.15 units/s, one PPO seed fell below predictive while another beat it by 21 captures. The demo checkpoint is one validated run.
 
-|  | Selected PPO captured | Selected PPO timed out |
+<details>
+<summary>Compare paired captures and times</summary>
+
+```python
+selected = frozen["selected"]
+pair = episodes.loc[episodes["method"].isin(["Predictive", selected])]
+captures = pair.pivot(index=case_key, columns="method", values="captured")
+pred, ppo = captures["Predictive"], captures[selected]
+display(pd.DataFrame({
+    "Selected PPO captured": [int((pred & ppo).sum()), int((~pred & ppo).sum())],
+    "Selected PPO timed out": [int((pred & ~ppo).sum()), int((~pred & ~ppo).sum())]
+}, index=["Predictive captured", "Predictive timed out"]))
+
+# Only pairs with two captures contribute a time difference.
+times = pair.pivot(index=case_key, columns="method", values="time")
+delta = (times.loc[pred & ppo, selected] - times.loc[pred & ppo, "Predictive"]).round(9)
+print(f"Among {len(delta)} shared captures: predictive faster {(delta > 0).sum()}, "
+      f"PPO faster {(delta < 0).sum()}, tied {(delta == 0).sum()}. "
+      f"Median PPO minus predictive time: {delta.median():.3f} s.")
+```
+
+</details>
+
+| Outcome | Selected PPO captured | Selected PPO timed out |
 | --- | --- | --- |
 | Predictive captured | 382 | 10 |
 | Predictive timed out | 90 | 43 |
+
+```text
+Among 382 shared captures: predictive faster 318, PPO faster 63, tied 1. Median PPO minus predictive time: 3.025 s.
+```
 
 - **Reliability.** Selected PPO captured 90 cases predictive missed. Predictive captured 10 PPO missed.
 - **Speed.** Predictive was faster on 318 of 382 shared captures. Median paired advantage: about **3.0 s**.
@@ -184,6 +444,31 @@ $$
 - **Smooth-away:** greedy times out. Predictive and PPO capture.
 - **Directional weave:** all capture. PPO finishes first in this clip.
 - [Full validation replay](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4). All 252 cases from the checkpoint-selection panel, shown separately from the held-out test examples.
+
+<details>
+<summary>Load the recordings</summary>
+
+```python
+from IPython.display import Markdown
+
+if RECORD_FULL:
+    run_script("record_full.py", run)
+
+recordings = (
+    ("Curated test examples", "curated-replay.mp4"),
+    ("Full validation panel · 252 cases", "validation-replay.mp4"),
+)
+for label, filename in recordings:
+    video = run / filename
+    display(Markdown(f"**{label}**"))
+    if video.is_file():
+        relative = os.path.relpath(video, project).replace(os.sep, "/")
+        display(Video(relative, embed=False, width=850))
+    else:
+        print("Recording is available after full rendering for this run.")
+```
+
+</details>
 
 ### Curated test replay
 
@@ -216,36 +501,36 @@ $$
 
 ## Appendix A · PPO and forecast equations
 
-$$
+```math
 \rho_t(\theta)=\frac{\pi_\theta(\mathbf a_t\mid\mathbf o_t)}
 {\pi_{\theta_{\mathrm{old}}}(\mathbf a_t\mid\mathbf o_t)},\qquad
 L^{\mathrm{CLIP}}=\mathbb E_t\left[
 \min\left(\rho_t\widehat A_t,
-\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\right)\right].
-$$
+\mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\right)\right].
+```
 
 | Symbol | Meaning |
 |:--|:--|
-| $\mathbf o_t,\mathbf a_t$ | Observation and sampled acceleration |
-| $\theta,\theta_{\mathrm{old}}$ | Updated and rollout actor parameters |
-| $\pi_\theta,\rho_t$ | Action density and new-to-old density ratio |
-| $\widehat A_t,\epsilon$ | Estimated advantage and clip width ($0.2$) |
+| $`\mathbf o_t,\mathbf a_t`$ | Observation and sampled acceleration |
+| $`\theta,\theta_{\mathrm{old}}`$ | Updated and rollout actor parameters |
+| $`\pi_\theta,\rho_t`$ | Action density and new-to-old density ratio |
+| $`\widehat A_t,\epsilon`$ | Estimated advantage and clip width ($`0.2`$) |
 
-- GAE weights later temporal-difference errors by $(\gamma\lambda)^\ell$, with $\lambda=0.95$ [3–5].
-- Settings: learning rate $10^{-4}$, two 128-unit layers per network, entropy $0.001$, value-loss weight $0.5$, gradient clip $0.5$.
+- GAE weights later temporal-difference errors by $`(\gamma\lambda)^\ell`$, with $`\lambda=0.95`$ [3–5].
+- Settings: learning rate $`10^{-4}`$, two 128-unit layers per network, entropy $`0.001`$, value-loss weight $`0.5`$, gradient clip $`0.5`$.
 
-$$
+```math
 \widehat{\mathbf r}_h=\mathbf p_e-\mathbf p_p+h(\mathbf v_e-\mathbf v_p),\qquad
 \Phi_h(s)=w\max(0,1-d(s)/0.4)\left(d(s)-\|\widehat{\mathbf r}_h\|_2\right).
-$$
+```
 
 | Symbol | Meaning |
 |:--|:--|
-| $h,\widehat{\mathbf r}_h$ | Forecast time and projected relative position |
-| $\mathbf v_e-\mathbf v_p$ | Relative velocity |
-| $w$ | $0.4$ for forecast variants, zero for control |
+| $`h,\widehat{\mathbf r}_h`$ | Forecast time and projected relative position |
+| $`\mathbf v_e-\mathbf v_p`$ | Relative velocity |
+| $`w`$ | $`0.4`$ for forecast variants, zero for control |
 
-- Add $\gamma\Phi_h(s_{t+1})-\Phi_h(s_t)$ with zero successor potential at termination. The gate reaches zero at a $0.4$-unit gap [6,7].
+- Add $`\gamma\Phi_h(s_{t+1})-\Phi_h(s_t)`$ with zero successor potential at termination. The gate reaches zero at a $`0.4`$-unit gap [6,7].
 
 ## Appendix B · Supporting results
 
@@ -263,9 +548,21 @@ The Python modules live in the **helpers/** folder.
 | **train_final_ppo.py**, **experiment.py** | Training, validation callbacks, checkpoint selection, locked evaluation, and reports. |
 | **record_full.py** | Regenerates complete recordings from saved cases and frozen checkpoints. |
 
+<details>
+<summary>Show supporting results</summary>
+
+```python
+display(screen.style.format("{:.1f}").set_caption("Screening capture rate (%)"))
+compare = results(episodes.loc[episodes["method"].isin(["Predictive", selected])],
+                  ["behavior", "method"])
+display(compare.rename(index=labels, level="method").round(2))
+```
+
+</details>
+
 **Screening capture rate (%)**
 
-|  | 401 | 402 | 403 | Mean |
+| Setting | 401 | 402 | 403 | Mean |
 | --- | --- | --- | --- | --- |
 | control | 73.2 | 67.3 | 76.8 | 72.4 |
 | horizon-1 | 76.8 | 81.0 | 69.0 | 75.6 |
@@ -273,9 +570,8 @@ The Python modules live in the **helpers/** folder.
 | horizon-3 | 56.5 | 70.2 | 79.2 | 68.7 |
 | horizon-4 | 77.4 | 76.2 | 11.9 | 55.2 |
 
-|  |  | captures | attempts | capture_pct | mean_success_s | median_success_s |
+| behavior | method | captures | attempts | capture_pct | mean_success_s | median_success_s |
 | --- | --- | --- | --- | --- | --- | --- |
-| behavior | method |  |  |  |  |  |
 | circle | Predictive | 73 | 105 | 69.52 | 9.89 | 9.50 |
 | circle | PPO 503 (selected) | 89 | 105 | 84.76 | 14.28 | 12.35 |
 | directional-weave | Predictive | 105 | 105 | 100.00 | 15.05 | 13.25 |
@@ -290,6 +586,34 @@ The Python modules live in the **helpers/** folder.
 ### Reproduce one matched case
 
 - A matched replay verifies the saved outcomes and times for greedy, predictive, and selected PPO.
+
+<details>
+<summary>Replay one matched case</summary>
+
+```python
+print(verification_summary)
+
+from train_final_ppo import controllers, simulate
+
+demo_names = ["Greedy", "Predictive", frozen["selected"]]
+policies = controllers(run, frozen, demo_names)
+case = manifest[0]
+for name, policy in policies.items():
+    actual, _ = simulate(policy, [case])
+    expected = groups[name].iloc[0]
+    assert actual[0]["captured"] == expected["captured"], name
+    assert abs(actual[0]["time"] - expected["time"]) < 1e-8, name
+    print(f"{labels[name]}: captured={actual[0]['captured']}, elapsed={actual[0]['time']:.2f} s")
+```
+
+</details>
+
+```text
+Verified 16 training/evaluation source files, 3 checkpoints, and 525 test scenarios.
+Greedy: captured=False, elapsed=50.00 s
+Predictive: captured=False, elapsed=50.00 s
+PPO 503 (selected): captured=True, elapsed=12.00 s
+```
 
 ## Contributions
 
