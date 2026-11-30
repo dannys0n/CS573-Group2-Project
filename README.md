@@ -1,0 +1,315 @@
+# Learning to Intercept an Evader in 2D
+
+**CS573 · Group 2 · Fall 2026**  
+CJ Osborne · Danny Son · Camila Basualdo Cibils · Kjell Gunnar Trimbo-Forthun
+
+- **Question.** Can a learned chaser catch a maneuvering evader more reliably than two rule-based chasers?
+- **Result.** Selected PPO captured **472/525** versus predictive’s **392/525**. Predictive usually finished shared captures faster.
+
+[Submission notebook](CS573_Group2_Submission_Review/project.ipynb) · [Download the presentation with both video players](other%20related%20files/CS573_Pursuit_Portable.html)
+
+Open the downloaded HTML in a browser to play both recordings inside the presentation.
+
+## 1. One arena, three speed caps
+
+- **Arena.** $3\times3$ units, $0.05$ s per step, capture within $0.03$ units, timeout at $50$ s.
+- **Speed caps.** Pursuer $0.20$, $0.17$, or $0.15$ units/s. Evader nominal cap $0.20$. Acceleration limits are $0.20$ and $0.30$ units/s², respectively.
+- **Variation.** Seven start groups and one behavior per chase. Smooth-away reacts. Perimeter, circle, and weave follow fixed scripts. Figure-eight is held out for this run.
+- **PPO inputs.** 19 features from current motion, gap, closing speed, half-second projection, radius, cap, and time remaining. The script and phase are hidden.
+- **Action.** 2D acceleration. Momentum carries across steps, and wall contact reverses the impacted velocity component [1].
+
+### Where the data comes from
+
+- **Training data.** Eight simulator instances generate new transitions as PPO acts. Each transition records an observation, action, reward, and what happens next. Training varies start geometry, path phase, evader behavior, and pursuer cap.
+- **Evaluation data.** Saved scenario manifests specify the starts, scripts, phases, orientations, and caps. The episode CSV stores the outcome and elapsed time for each controller–scenario pair. The same geometry is reused across caps, so the speed comparison holds the starting situation fixed.
+- **Why vary these conditions?** Close and distant starts test different approach distances. Scripted turns test the predictive baseline’s constant-velocity assumption. Lower pursuer caps test whether taking a shorter route can offset a speed disadvantage.
+
+### From simulator state to 19 PPO inputs
+
+| Features | Count | How they are prepared |
+|:--|--:|:--|
+| Both positions and velocities | 8 | Map positions to $[-1,1]$ and divide velocity components by $0.20$. |
+| Relative position and velocity, gap, closing speed | 6 | Scale relative motion by arena width or speed scale. Scale gap by arena diagonal. Closing speed tells whether the gap is shrinking. |
+| Half-second projected relative position | 2 | Extrapolate current relative motion, divide by arena width, and clip. |
+| Time remaining, radius, pursuer cap | 3 | Scale by the episode length or a fixed reference value. |
+
+- **Why these features?** Current motion makes it possible to anticipate a crossing. Scaling keeps distances, velocities, and time on comparable numerical ranges. The policy receives the current cap so one model can adapt across speed settings.
+- **What remains hidden?** The policy gets neither the evader’s script label nor its path phase. Two similar motion snapshots can therefore lead to different turns.
+
+## 2. Three ways to chase
+
+- **Greedy.** Steer toward the evader’s current position.
+- **Predictive.** Solve for a meeting time assuming constant evader velocity. Aim at its projected position [2].
+- **PPO.** Choose acceleration using a policy learned in simulation. All controllers share movement and capture rules.
+
+$$
+\|\mathbf p_e-\mathbf p_p+\tau\mathbf v_e\|_2=v_{p,\max}\tau,
+\qquad \widehat{\mathbf p}_e=\mathbf p_e+\tau\mathbf v_e.
+$$
+
+| Symbol | Meaning |
+|:--|:--|
+| $\mathbf p_e,\mathbf p_p$ | Evader and pursuer positions |
+| $\mathbf v_e$ | Current evader velocity |
+| $v_{p,\max}$ | Pursuer speed cap |
+| $\tau,\widehat{\mathbf p}_e$ | Meeting time and projected aim point |
+
+- The predictive baseline uses the earliest nonnegative solution, capped at 3 s. It falls back to 0.5 s and clips the aim point to the arena.
+
+### Why these three controllers?
+
+- **Greedy** measures what direct chase can achieve with no motion forecast.
+- **Predictive** measures what a simple motion forecast adds. It can lead a steady target, but a turn makes its projected aim point stale.
+- **PPO** can learn when to turn or brake from the same measurements. Its actor chooses continuous acceleration, so we can use the simulator’s action space directly instead of rounding directions into a fixed set [3–5].
+- **Concrete example.** If the evader is to the right and moving upward, greedy initially points right. Predictive aims above the current position. Either controller still has to accelerate and may overshoot.
+
+## 3. How PPO learns
+
+- **Actor:** chooses acceleration. **Critic:** estimates future reward.
+- One PPO update uses **2,048 fresh transitions** and ten passes in minibatches of 128. PPO clips the policy objective [3–5].
+- **Control:** capture bonus, step cost, and feedback from the distance potential [6].
+
+$$
+r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
+\gamma\Phi(s_{t+1})-\Phi(s_t),\qquad
+\Phi(s)=-2d(s).
+$$
+
+| Symbol | Meaning |
+|:--|:--|
+| $r_t$ | Reward for this step |
+| $\mathbf 1_{\mathrm{capture}}$ | One on capture, zero otherwise |
+| $s_t,s_{t+1}$ | State before and after the action |
+| $d(s),\gamma$ | Gap and discount ($0.9985$) |
+| $\Phi$ | Distance potential. Successor potential is zero at capture or timeout. |
+
+- **Horizon variants:** add forecast-based reward feedback at **0.5, 1.0, 1.5, or 2.0 s** [6,7].
+- **Same input for all five:** a half-second forecast feature. The sweep tests the extra reward.
+
+### Why train with this reward?
+
+- A capture-only reward can be rare early in training. Distance shaping gives feedback before the first capture, while the step cost favors quicker chases.
+- **Worked step.** If the gap shrinks from $0.30$ to $0.25$ units, the shaping contribution is about $+0.101$. After the step cost, that non-capture step earns about $+0.091$.
+- **Why look ahead?** A closing chaser can still overshoot. A short relative-motion forecast may reward an approach that leaves the chaser well positioned. An imminent turn or wall contact can make the extrapolation unreliable [6,7].
+- **What changed in the sweep?** The reward forecast horizon. Physics, observations, learning rate, and the training budget within each phase stayed matched.
+
+## 4. Fresh validation favored control
+
+| Phase | Training seeds | Transitions per run | Scoring cases |
+|:--|:--|--:|--:|
+| Screen all five settings | 401–403 | 655,360 | 168 validation |
+| Confirm two finalists | 501–503 | 1,409,024 | 252 fresh validation |
+| Test frozen policies and baselines | Frozen | — | 525 held-out |
+
+- Validation capture rate ranks checkpoints. Ties favor lower mean time with misses counted at 50 s.
+- The winning setting has the highest mean across confirmation seeds. Its top checkpoint becomes the demo policy [1,8].
+- Test cases match across controllers: five behaviors × seven starts × three caps × five cases.
+
+**Confirmation capture rate (%)**
+
+|  | 501 | 502 | 503 | Mean |
+| --- | --- | --- | --- | --- |
+| control | 68.3 | 81.0 | 84.9 | 78.0 |
+| horizon-1 | 86.1 | 80.2 | 13.5 | 59.9 |
+
+- **Reference run.** The 0.5 s variant led screening (75.6%). Control won confirmation (**78.0% vs. 59.9%**).
+- **Selected checkpoint.** Control seed 503 captured **214/252** on validation.
+
+### Confirmation results depend on the training seed
+
+- **Each thin line** is one training run. **The thick line** averages the three seeds at each checkpoint.
+- The table above averages each seed’s **best checkpoint**. Its mean can differ from the last point on the curve.
+- The matched settings and disjoint panels keep the model-selection decision separate from the held-out comparison.
+
+![Capture rate across six validation checkpoints for control and the half-second reward](readme-assets/confirmation-curve.png)
+
+## 5. PPO caught the evader more often on the locked test
+
+- **Capture rate:** captures ÷ all attempts.
+- **Mean and median time:** successful captures only. The median describes a typical success.
+- **Paired timing:** compare times only on cases both controllers captured.
+
+|  | Captures | Attempts | Capture (%) | Mean successful time (s) | Median successful time (s) |
+| --- | --- | --- | --- | --- | --- |
+| method |  |  |  |  |  |
+| Greedy | 314 | 525 | 59.8 | 18.75 | 17.27 |
+| Predictive | 392 | 525 | 74.7 | 12.18 | 11.05 |
+| PPO 501 | 394 | 525 | 75.0 | 21.37 | 20.58 |
+| PPO 502 | 454 | 525 | 86.5 | 17.75 | 16.75 |
+| PPO 503 (selected) | 472 | 525 | 89.9 | 17.19 | 17.10 |
+
+![Test capture rate by pursuer speed cap for all five tested controllers](readme-assets/capture-by-speed-cap.png)
+
+### Behavior and speed breakdowns
+
+- **Behavior:** 105 attempts per controller, across all caps.
+- **Speed cap:** 175 attempts per controller. Timing uses successes only.
+
+**Capture rate by evader behavior (captures / attempts)**
+
+|  | Greedy | Predictive | PPO 503 (selected) |
+| --- | --- | --- | --- |
+| circle | 47.6% (50/105) | 69.5% (73/105) | 84.8% (89/105) |
+| directional-weave | 100.0% (105/105) | 100.0% (105/105) | 100.0% (105/105) |
+| figure-eight (held out) | 100.0% (105/105) | 100.0% (105/105) | 100.0% (105/105) |
+| inner-perimeter | 42.9% (45/105) | 59.0% (62/105) | 79.0% (83/105) |
+| smooth-away | 8.6% (9/105) | 44.8% (47/105) | 85.7% (90/105) |
+
+**Median successful time by pursuer cap (captures / attempts)**
+
+|  | Greedy | Predictive | PPO 503 (selected) |
+| --- | --- | --- | --- |
+| 0.20 units/s | 17.35 s (149/175) | 10.82 s (166/175) | 16.07 s (174/175) |
+| 0.17 units/s | 17.00 s (89/175) | 11.20 s (124/175) | 17.80 s (175/175) |
+| 0.15 units/s | 17.57 s (76/175) | 11.05 s (102/175) | 17.65 s (123/175) |
+
+### The gain depends on what the evader does
+
+- **Smooth-away drove much of the gap.** Selected PPO captured 90 of 105 cases versus predictive’s 47. Taking a shortcut can matter more than matching the target’s speed in a bounded arena.
+- **Weave and figure-eight reached a ceiling.** Both methods captured every case on these paths. Figure-eight is useful evidence for one held-out script, with little ability to distinguish capture reliability here.
+- **The harder cap exposed seed variation.** At 0.15 units/s, one PPO seed fell below predictive while another beat it by 21 captures. The demo checkpoint is one validated run.
+
+|  | Selected PPO captured | Selected PPO timed out |
+| --- | --- | --- |
+| Predictive captured | 382 | 10 |
+| Predictive timed out | 90 | 43 |
+
+- **Reliability.** Selected PPO captured 90 cases predictive missed. Predictive captured 10 PPO missed.
+- **Speed.** Predictive was faster on 318 of 382 shared captures. Median paired advantage: about **3.0 s**.
+- **Variation.** PPO seeds ranged from **75.0% to 89.9%** overall. At 0.15 units/s, PPO ranged from **90 to 123/175**, versus predictive’s **102/175** [9].
+
+## 6. The recording shows how the chasers differ
+
+- [Five-case replay · 3 min 13 s](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4). Opposite-end starts, pursuer cap 0.17 units/s.
+- **Smooth-away:** greedy times out. Predictive and PPO capture.
+- **Directional weave:** all capture. PPO finishes first in this clip.
+- [Full validation replay](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4). All 252 cases from the checkpoint-selection panel, shown separately from the held-out test examples.
+
+### Curated test replay
+
+[![Animated preview of greedy, predictive, and PPO running the same test chase](readme-assets/curated-replay-preview.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4)
+
+[Open the full MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4)
+
+### Full validation replay
+
+[![Animated preview of the matched validation replay](readme-assets/validation-replay-preview.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4)
+
+[Open the full MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4)
+
+## 7. Capture reliability and capture speed tell different stories
+
+- **PPO caught more often. Predictive usually finished shared captures faster.**
+- The extra forecast reward lost confirmation. The shared forecast input remains untested on its own.
+- More seeds and held-out behaviors would test repeatability and broader transfer.
+
+### What the experiment can support
+
+| Limitation | Follow-up |
+|:--|:--|
+| Three independent training seeds give limited evidence about retraining stability. | Repeat the fixed configuration across more seeds at the same budget [9]. |
+| One held-out scripted behavior gives narrow evidence about transfer. | Hold out several new path families and test different arena geometry. |
+| The half-second observation feature was shared by all settings. | Compare matched training runs with and without that feature. |
+
+- The 525 cases measure performance on this test grid. They do not count as 525 independent training runs.
+- The benchmark compares controllers under specified motion limits. It does not establish that PPO always catches faster evaders or wins every chase.
+
+## Appendix A · PPO and forecast equations
+
+$$
+\rho_t(\theta)=\frac{\pi_\theta(\mathbf a_t\mid\mathbf o_t)}
+{\pi_{\theta_{\mathrm{old}}}(\mathbf a_t\mid\mathbf o_t)},\qquad
+L^{\mathrm{CLIP}}=\mathbb E_t\left[
+\min\left(\rho_t\widehat A_t,
+\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\right)\right].
+$$
+
+| Symbol | Meaning |
+|:--|:--|
+| $\mathbf o_t,\mathbf a_t$ | Observation and sampled acceleration |
+| $\theta,\theta_{\mathrm{old}}$ | Updated and rollout actor parameters |
+| $\pi_\theta,\rho_t$ | Action density and new-to-old density ratio |
+| $\widehat A_t,\epsilon$ | Estimated advantage and clip width ($0.2$) |
+
+- GAE weights later temporal-difference errors by $(\gamma\lambda)^\ell$, with $\lambda=0.95$ [3–5].
+- Settings: learning rate $10^{-4}$, two 128-unit layers per network, entropy $0.001$, value-loss weight $0.5$, gradient clip $0.5$.
+
+$$
+\widehat{\mathbf r}_h=\mathbf p_e-\mathbf p_p+h(\mathbf v_e-\mathbf v_p),\qquad
+\Phi_h(s)=w\max(0,1-d(s)/0.4)\left(d(s)-\|\widehat{\mathbf r}_h\|_2\right).
+$$
+
+| Symbol | Meaning |
+|:--|:--|
+| $h,\widehat{\mathbf r}_h$ | Forecast time and projected relative position |
+| $\mathbf v_e-\mathbf v_p$ | Relative velocity |
+| $w$ | $0.4$ for forecast variants, zero for control |
+
+- Add $\gamma\Phi_h(s_{t+1})-\Phi_h(s_t)$ with zero successor potential at termination. The gate reaches zero at a $0.4$-unit gap [6,7].
+
+## Appendix B · Supporting results
+
+- [Per-condition results](CS573_Group2_Submission_Review/runs/prediction-horizons/test_by_condition.csv) and [episode data](CS573_Group2_Submission_Review/runs/prediction-horizons/test_episodes.csv), including wall contacts and close passes.
+
+### How to read the implementation
+
+The Python modules live in the **helpers/** folder.
+
+| File | Role in the final pipeline |
+|:--|:--|
+| **environment.py**, **experiment_env.py**, **train_speed_sweep.py** | Physics, scaled observations, and cap-dependent inputs. |
+| **start_scenarios.py**, **scripted_scenarios.py** | Seeded starting layouts, evader behavior, and matched-case simulation. |
+| **baselines.py** | Direct chase and constant-velocity interception. |
+| **train_final_ppo.py**, **experiment.py** | Training, validation callbacks, checkpoint selection, locked evaluation, and reports. |
+| **record_full.py** | Regenerates complete recordings from saved cases and frozen checkpoints. |
+
+**Screening capture rate (%)**
+
+|  | 401 | 402 | 403 | Mean |
+| --- | --- | --- | --- | --- |
+| control | 73.2 | 67.3 | 76.8 | 72.4 |
+| horizon-1 | 76.8 | 81.0 | 69.0 | 75.6 |
+| horizon-2 | 67.9 | 79.2 | 46.4 | 64.5 |
+| horizon-3 | 56.5 | 70.2 | 79.2 | 68.7 |
+| horizon-4 | 77.4 | 76.2 | 11.9 | 55.2 |
+
+|  |  | captures | attempts | capture_pct | mean_success_s | median_success_s |
+| --- | --- | --- | --- | --- | --- | --- |
+| behavior | method |  |  |  |  |  |
+| circle | Predictive | 73 | 105 | 69.52 | 9.89 | 9.50 |
+| circle | PPO 503 (selected) | 89 | 105 | 84.76 | 14.28 | 12.35 |
+| directional-weave | Predictive | 105 | 105 | 100.00 | 15.05 | 13.25 |
+| directional-weave | PPO 503 (selected) | 105 | 105 | 100.00 | 15.70 | 12.90 |
+| figure-eight | Predictive | 105 | 105 | 100.00 | 9.87 | 9.45 |
+| figure-eight | PPO 503 (selected) | 105 | 105 | 100.00 | 17.37 | 17.05 |
+| inner-perimeter | Predictive | 62 | 105 | 59.05 | 10.86 | 9.32 |
+| inner-perimeter | PPO 503 (selected) | 83 | 105 | 79.05 | 18.56 | 17.95 |
+| smooth-away | Predictive | 47 | 105 | 44.76 | 16.22 | 15.75 |
+| smooth-away | PPO 503 (selected) | 90 | 105 | 85.71 | 20.35 | 19.60 |
+
+### Reproduce one matched case
+
+- A matched replay verifies the saved outcomes and times for greedy, predictive, and selected PPO.
+
+## Contributions
+
+The group shared work across the simulator, experiments, evaluation, and presentation preparation. The proposed leads below divide responsibility for reviewing and explaining those components. The lead assignments are pending group agreement.
+
+| Member | Proposed lead for final review and presentation |
+|---|---|
+| CJ Osborne | Simulator physics, observations, and evader scenarios |
+| Danny Son | PPO training and classical baseline implementation |
+| Camila Basualdo Cibils | Reward design and interpretation of the forecast-horizon experiment |
+| Kjell Gunnar Trimbo-Forthun | Matched evaluation, baseline comparison, and results figures |
+
+## References
+
+1. CS373/CS573 course materials. *Introduction to RL*, pp. 8, 14–15, 21. *MDP and Bellman Equations*, pp. 13, 18. *Model Evaluation*, p. 5. *Assignment 3: Reinforcement Learning*, p. 2.
+2. N. A. Shneydor, [*Missile Guidance and Pursuit*](https://doi.org/10.1533/9781782420590), 1998, Ch. 3. C. de Souza Jr. et al., [*Decentralized Multi-Agent Pursuit Using Deep Reinforcement Learning*](https://arxiv.org/abs/2010.08193), 2021, §§ IV–VI, provides related pursuit benchmarking using TD3.
+3. J. Schulman et al., [*Proximal Policy Optimization Algorithms*](https://arxiv.org/abs/1707.06347), 2017, §§ 3 and 5.
+4. [Stable-Baselines3 2.6.0 PPO documentation](https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html).
+5. J. Schulman et al., [*High-Dimensional Continuous Control Using Generalized Advantage Estimation*](https://arxiv.org/abs/1506.02438), ICLR 2016, § 3.
+6. A. Y. Ng, D. Harada, and S. Russell, [*Policy Invariance Under Reward Transformations*](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf), ICML 1999.
+7. Xu et al., [*A DRL Framework for Autonomous Pursuit-Evasion*](https://doi.org/10.3390/drones9090636), 2025, § 4.6.3, Eq. 27.
+8. T. Eimer, M. Lindauer, and R. Raileanu, [*Hyperparameters in Reinforcement Learning and How To Tune Them*](https://proceedings.mlr.press/v202/eimer23a.html), ICML 2023.
+9. R. Agarwal et al., [*Deep Reinforcement Learning at the Edge of the Statistical Precipice*](https://arxiv.org/abs/2108.13264), NeurIPS 2021, §§ 1 and 4.
