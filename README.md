@@ -42,7 +42,7 @@ def run_script(script, *arguments):
                           cwd=project, env=env, encoding="utf-8", errors="replace") as process:
         try:
             for line in process.stdout:
-                print(line, end="", flush=True)
+                print(line.replace(str(project) + os.sep, ""), end="", flush=True)
         except KeyboardInterrupt:
             process.terminate()
             raise
