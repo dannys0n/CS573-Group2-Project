@@ -14,14 +14,16 @@ Open the downloaded HTML in a browser to play the looping clips inside the prese
 <summary>Load and verify the frozen run</summary>
 
 ```python
+# Configure the run directory and verify the frozen inputs before loading results.
 from pathlib import Path
 import os
 import subprocess
 import sys
 
+# Use the frozen benchmark by default. Recording is independent of retraining.
 RUN_DIRECTORY = "runs/prediction-horizons"
 TRAIN_FROM_SCRATCH = False
-RECORD_FULL = False
+RECORD_FULL = True
 
 project = Path.cwd()
 helpers = project / "helpers"
@@ -32,6 +34,7 @@ if str(helpers) not in sys.path:
 run = (project / RUN_DIRECTORY).resolve()
 
 
+# Stream helper output so long recordings show progress.
 def run_script(script, *arguments):
     command = [sys.executable, "-u", "-B", str(helpers / script), *map(str, arguments)]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -62,6 +65,7 @@ import pandas as pd
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+# Hash file bytes to check the saved benchmark inputs.
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -119,7 +123,7 @@ verification_summary = (f"Verified {len(frozen_core)} training/evaluation source
 ## 2. Three ways to chase
 
 - **Greedy.** Steer toward the evader’s current position.
-- **Predictive.** Solve for a meeting time assuming constant evader velocity. Aim at its projected position [2].
+- **Predictive.** Solve for a meeting time assuming constant evader velocity. Aim at its projected position [11].
 - **PPO.** Choose acceleration using a policy learned in simulation. All controllers share movement and capture rules.
 
 ```math
@@ -213,6 +217,7 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 <summary>Check the splits and summarize validation</summary>
 
 ```python
+# Load the three scenario panels and verify the separation between experiment phases.
 def development_panel(phase):
     return pd.DataFrame(read_json(run / phase / "development_manifest.json")["checkpoints"])
 
@@ -222,6 +227,7 @@ confirm_cases = development_panel("confirm")
 test_cases = pd.DataFrame(manifest)
 panels = (screen_cases, confirm_cases, test_cases)
 assert tuple(map(len, panels)) == (168, 252, 525)
+# Check the intended scenario count for each behavior, start, and speed.
 for panel, repeats in zip(panels, (2, 3, 5), strict=True):
     strata = panel.groupby(["behavior", "start_group", "pursuer_cap"]).size()
     assert (strata == repeats).all()
@@ -229,6 +235,7 @@ for panel, repeats in zip(panels, (2, 3, 5), strict=True):
     assert set(panel["pursuer_cap"]) == set(protocol["caps"])
     assert not panel.duplicated(["seed", "pursuer_cap"]).any()
 # The scenario seed namespaces must be disjoint across development and test.
+# Screening, confirmation, and test use disjoint scenario seeds.
 seed_sets = [set(panel["seed"]) for panel in panels]
 assert all(seed_sets[i].isdisjoint(seed_sets[j]) for i, j in ((0, 1), (0, 2), (1, 2)))
 assert set(screen_cases["behavior"]) == set(confirm_cases["behavior"]) == set(protocol["familiar"])
@@ -271,11 +278,13 @@ display(confirmation.style.format("{:.1f}").set_caption("Confirmation capture ra
 <summary>Plot confirmation learning curves</summary>
 
 ```python
+# Plot checkpoint performance separately for each confirmation seed.
 history = pd.read_csv(run / "confirm_learning_curves.csv")
 # Each saved point is a score on the same 252 confirmation scenarios.
 history["setting"] = history["run"].str.rsplit("-", n=2).str[0].str.removeprefix("ppo-")
 settings = ["control", next(setting for setting in selection["confirmation"] if setting != "control")]
 fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.35), layout="constrained", sharey=True)
+# Use a shared display scale so the two reward settings can be compared.
 for ax, setting, color in zip(axes, settings, ("#126849", "#2563a6"), strict=True):
     points = history.loc[history["setting"].eq(setting)].sort_values("steps")
     for _, trace in points.groupby("run"):
@@ -304,6 +313,7 @@ plt.show()
 <summary>Check matched cases and compute overall metrics</summary>
 
 ```python
+# Check that every controller faced the same 525 test cases before aggregating results.
 episodes = pd.read_csv(run / "test_episodes.csv")
 case_key = ["behavior", "start_group", "scenario_seed", "pursuer_cap"]
 names = ["Greedy", "Predictive", *(Path(folder).name for folder in frozen["models"])]
@@ -312,6 +322,7 @@ labels = {name: name for name in names[:2]} | {
     for name in names[2:]
 }
 groups = {name: rows.reset_index(drop=True) for name, rows in episodes.groupby("method")}
+# Build the complete case key from the sealed test manifest.
 manifest_cases = pd.DataFrame(manifest)[["behavior", "start_group", "seed", "pursuer_cap"]]
 manifest_cases = manifest_cases.rename(columns={"seed": "scenario_seed"})
 assert len(manifest_cases.drop_duplicates()) == len(manifest_cases) == 525
@@ -323,6 +334,7 @@ assert episodes.loc[~episodes["captured"], "time"].eq(50).all()
 for name in names:
     pd.testing.assert_frame_equal(groups[name][case_key], manifest_cases, check_dtype=False)
 
+# Summarize capture counts and timing, with success-only times conditioned on capture.
 def results(rows, by):
     totals = rows.groupby(by)["captured"].agg(captures="sum", attempts="size")
     totals["capture_pct"] = 100 * totals["captures"] / totals["attempts"]
@@ -353,9 +365,11 @@ display(overall.rename(index=labels, columns={
 <summary>Plot capture rate by speed cap</summary>
 
 ```python
+# Group test outcomes by speed cap and keep each PPO seed visible.
 by_cap = results(episodes, ["method", "pursuer_cap"])["capture_pct"].unstack("method")
 colors = ["#64748b", "#2563a6", "#79a88e", "#438a73", "#126849"]
 fig, ax = plt.subplots(figsize=(9.5, 3.9), layout="constrained")
+# Plot the baseline controllers and the three independently trained PPO policies.
 for name, color in zip(names, colors, strict=True):
     emphasized = name in ("Predictive", frozen["selected"])
     ax.plot(by_cap.index, by_cap[name], color=color, label=labels[name], marker="o",
@@ -381,10 +395,12 @@ plt.show()
 <summary>Summarize behavior and speed conditions</summary>
 
 ```python
+# Compare the baselines and selected PPO by evader behavior and pursuer speed.
 reference_methods = ["Greedy", "Predictive", frozen["selected"]]
 reference = episodes.loc[episodes["method"].isin(reference_methods)]
 
 
+# Pivot one condition at a time so the methods share the same table rows.
 def condition_table(group, value):
     stats = results(reference, [group, "method"])
     formatted = {}
@@ -438,6 +454,7 @@ display(by_speed.style.set_caption("Median successful time by pursuer cap (captu
 <summary>Compare paired captures and times</summary>
 
 ```python
+# Align predictive and PPO outcomes by scenario before comparing them.
 selected = frozen["selected"]
 pair = episodes.loc[episodes["method"].isin(["Predictive", selected])]
 captures = pair.pivot(index=case_key, columns="method", values="captured")
@@ -449,6 +466,7 @@ display(pd.DataFrame({
 
 # Only pairs with two captures contribute a time difference.
 times = pair.pivot(index=case_key, columns="method", values="time")
+# Measure time differences only on cases that both controllers captured.
 delta = (times.loc[pred & ppo, selected] - times.loc[pred & ppo, "Predictive"]).round(9)
 print(f"Among {len(delta)} shared captures: predictive faster {(delta > 0).sum()}, "
       f"PPO faster {(delta < 0).sum()}, tied {(delta == 0).sum()}. "
@@ -534,6 +552,7 @@ We use one evader behavior per chase. De Souza Jr. et al.’s fixed-path benchma
 <summary>Notebook replay cell</summary>
 
 ```python
+# Load local recording metadata and show one replay per evader behavior.
 from html import escape
 from IPython.display import HTML
 
@@ -595,6 +614,7 @@ All three clips use the same smooth-away start, evader behavior, and PPO checkpo
 <summary>Notebook replay cell</summary>
 
 ```python
+# Keep the layout and pursuer fixed while showing the three evader speed caps.
 replays = (
     ('evader-speed-010.mp4', 'Evader cap 0.10 units/s'),
     ('evader-speed-015.mp4', 'Evader cap 0.15 units/s'),
@@ -657,6 +677,7 @@ Each pair uses a matched validation case and seed. These examples show how decis
 <summary>Notebook replay cell</summary>
 
 ```python
+# Show matched validation examples for the reward and checkpoint comparisons.
 replays = (
     ('reward-control.mp4', 'Seed 503 · control reward'),
     ('reward-half-second.mp4', 'Seed 503 · 0.5 s forecast reward'),
@@ -682,11 +703,12 @@ for filename, label in replays:
 - [Curated test recording](CS573_Group2_Submission_Review/runs/prediction-horizons/curated-replay.mp4) and [full validation recording](CS573_Group2_Submission_Review/runs/prediction-horizons/validation-replay.mp4) are available as downloads.
 
 <details open>
-<summary>Regenerate the full recordings</summary>
+<summary>Regenerate the validation recording</summary>
 
 ```python
+# Regenerate the full validation demo from the saved checkpoint and validation manifest.
 if RECORD_FULL:
-    run_script("record_full.py", run)
+    run_script("record_full.py", run, "validation", "--replace")
 ```
 
 </details>
@@ -761,6 +783,7 @@ The Python modules live in the **helpers/** folder.
 <summary>Show supporting results</summary>
 
 ```python
+# Display screening rates and supporting comparisons for questions after the talk.
 display(screen.style.format("{:.1f}").set_caption("Screening capture rate (%)"))
 compare = results(episodes.loc[episodes["method"].isin(["Predictive", selected])],
                   ["behavior", "method"])
@@ -800,6 +823,7 @@ display(compare.rename(index=labels, level="method").round(2))
 <summary>Replay one matched case</summary>
 
 ```python
+# Run the saved controllers on one held-out case as a reproducibility check.
 print(verification_summary)
 
 from train_final_ppo import controllers, simulate
@@ -824,26 +848,37 @@ Predictive: captured=False, elapsed=50.00 s
 PPO 503 (selected): captured=True, elapsed=12.00 s
 ```
 
-## Contributions
+## Members Contribution
 
-The group shared work across the simulator, experiments, evaluation, and presentation preparation. The proposed leads below divide responsibility for reviewing and explaining those components. The lead assignments are pending group agreement.
+The four members shared the simulator, experiments, evaluation, and presentation preparation. These proposed leads divide the presentation in notebook order. The group should agree on the assignments before submission.
 
-| Member | Proposed lead for final review and presentation |
-|---|---|
-| CJ Osborne | Simulator physics, observations, and evader scenarios |
-| Danny Son | PPO training and classical baseline implementation |
-| Camila Basualdo Cibils | Reward design and interpretation of the forecast-horizon experiment |
-| Kjell Gunnar Trimbo-Forthun | Matched evaluation, baseline comparison, and results figures |
+| Order | Member | Notebook section and presentation lead |
+|---|---|---|
+| 1 | CJ Osborne | §1 · Simulator physics, observations, starting layouts, and evader behaviors. |
+| 2 | Danny Son | §§2–3, through the PPO method · Greedy and predictive baselines, continuous actions, and PPO training. |
+| 3 | Camila Basualdo Cibils | §3 reward design and §4 · Forecast-horizon experiment, validation splits, and reward selection. |
+| 4 | Kjell Gunnar Trimbo-Forthun | §§5–7 · Matched test, metrics, baseline comparison, recordings, and conclusions. |
 
 ## References
 
-1. CS373/CS573 course materials. *Introduction to RL*, pp. 8, 14–15, 21. *MDP and Bellman Equations*, pp. 13, 18. *Model Evaluation*, p. 5. *Assignment 3: Reinforcement Learning*, p. 2.
-2. N. A. Shneydor, [*Missile Guidance and Pursuit*](https://doi.org/10.1533/9781782420590), 1998, Ch. 3. C. de Souza Jr. et al., [*Decentralized Multi-Agent Pursuit Using Deep Reinforcement Learning*](https://arxiv.org/abs/2010.08193), 2021, §§ IV–VI, provides related pursuit benchmarking using TD3.
-3. J. Schulman et al., [*Proximal Policy Optimization Algorithms*](https://arxiv.org/abs/1707.06347), 2017, §§ 3 and 5.
-4. [Stable-Baselines3 2.6.0 PPO documentation](https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html).
-5. J. Schulman et al., [*High-Dimensional Continuous Control Using Generalized Advantage Estimation*](https://arxiv.org/abs/1506.02438), ICLR 2016, § 3.
-6. A. Y. Ng, D. Harada, and S. Russell, [*Policy Invariance Under Reward Transformations*](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf), ICML 1999.
-7. Xu et al., [*A DRL Framework for Autonomous Pursuit-Evasion*](https://doi.org/10.3390/drones9090636), 2025, § 4.6.3, Eq. 27.
-8. T. Eimer, M. Lindauer, and R. Raileanu, [*Hyperparameters in Reinforcement Learning and How To Tune Them*](https://proceedings.mlr.press/v202/eimer23a.html), ICML 2023.
-9. R. Agarwal et al., [*Deep Reinforcement Learning at the Edge of the Statistical Precipice*](https://arxiv.org/abs/2108.13264), NeurIPS 2021, §§ 1 and 4.
-10. A. Bajcsy et al., [*Learning Vision-based Pursuit-Evasion Robot Policies*](https://arxiv.org/abs/2308.16185), 2023, Fig. 3 and § 5.2.
+[1] CS373/CS573, “Introduction to RL,” pp. 8, 14–15, 21, “MDP and Bellman Equations,” pp. 13, 18, “Model Evaluation,” p. 5, and “Assignment 3: Reinforcement Learning,” p. 2, course materials, 2026.
+
+[2] C. de Souza Jr., R. Newbury, A. Cosgun, P. Castillo, B. Vidolov, and D. Kulić, “Decentralized multi-agent pursuit using deep reinforcement learning,” *IEEE Robot. Autom. Lett.*, vol. 6, no. 3, pp. 4552–4559, 2021, [doi: 10.1109/LRA.2021.3068952](https://doi.org/10.1109/LRA.2021.3068952).
+
+[3] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, “Proximal policy optimization algorithms,” [arXiv:1707.06347](https://arxiv.org/abs/1707.06347), 2017.
+
+[4] Stable-Baselines3 contributors, “PPO,” *Stable-Baselines3 Documentation*, ver. 2.6.0. [Online]. Available: [PPO documentation](https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html).
+
+[5] J. Schulman, P. Moritz, S. Levine, M. I. Jordan, and P. Abbeel, “High-dimensional continuous control using generalized advantage estimation,” in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2016. [Online]. Available: [arXiv:1506.02438](https://arxiv.org/abs/1506.02438).
+
+[6] A. Y. Ng, D. Harada, and S. J. Russell, “Policy invariance under reward transformations: Theory and application to reward shaping,” in *Proc. Int. Conf. Mach. Learn. (ICML)*, 1999, pp. 278–287. [Online]. Available: [author-hosted PDF](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf).
+
+[7] Z. Xu, S. Shao, and Z. Han, “A DRL framework for autonomous pursuit-evasion: From multi-spacecraft to multi-drone scenarios,” *Drones*, vol. 9, no. 9, Art. no. 636, 2025, [doi: 10.3390/drones9090636](https://doi.org/10.3390/drones9090636).
+
+[8] T. Eimer, M. Lindauer, and R. Raileanu, “Hyperparameters in reinforcement learning and how to tune them,” in *Proc. Int. Conf. Mach. Learn. (ICML)*, PMLR, vol. 202, 2023, pp. 9104–9149. [Online]. Available: [PMLR](https://proceedings.mlr.press/v202/eimer23a.html).
+
+[9] R. Agarwal, M. Schwarzer, P. S. Castro, A. C. Courville, and M. G. Bellemare, “Deep reinforcement learning at the edge of the statistical precipice,” in *Adv. Neural Inf. Process. Syst.*, vol. 34, 2021. [Online]. Available: [arXiv:2108.13264](https://arxiv.org/abs/2108.13264).
+
+[10] A. Bajcsy, A. Loquercio, A. Kumar, and J. Malik, “Learning vision-based pursuit-evasion robot policies,” [arXiv:2308.16185](https://arxiv.org/abs/2308.16185), 2023.
+
+[11] N. A. Shneydor, *Missile Guidance and Pursuit*. Woodhead Publishing, 1998, ch. 3, [doi: 10.1533/9781782420590](https://doi.org/10.1533/9781782420590).
