@@ -1,12 +1,12 @@
 # Learning to Intercept an Evader in 2D
 
-**CS573 · Group 2 · Fall 2026**  
-CJ Osborne · Danny Son · Camila Basualdo Cibils · Kjell Gunnar Trimbo-Forthun
+**CS573 - Group 2 - Fall 2026**  
+CJ Osborne - Danny Son - Camila Basualdo Cibils - Kjell Gunnar Trimbo-Forthun
 
 - **Question.** Can a learned chaser catch a maneuvering evader more reliably than two rule-based chasers?
 - **Result.** Selected PPO captured **472/525** versus predictive’s **392/525**. Predictive usually finished shared captures faster.
 
-[Submission notebook](CS573_Group2_Submission_Review/project.ipynb) · [Download the presentation with both video players](other%20related%20files/CS573_Pursuit_Portable.html)
+[Submission notebook](CS573_Group2_Submission_Review/project.ipynb) - [Download the presentation with both video players](other%20related%20files/CS573_Pursuit_Portable.html)
 
 Open the downloaded HTML in a browser to play the looping clips inside the presentation.
 
@@ -118,7 +118,7 @@ verification_summary = (f"Verified {len(frozen_core)} training/evaluation source
 
 ![Bajcsy et al. Figure 3, capture times across starting configurations](CS573_Group2_Submission_Review/presentation-assets/bajcsy-figure-3.png)
 
-**Inspiration:** Each point represents a sampled relative starting configuration. Color encodes normalized time to capture. The panels compare policies and evader models across 500 sampled starts. [Bajcsy et al. [10], Fig. 3 (source figure)](https://arxiv.org/html/2308.16185v1#S5.F3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Inspiration:** Each point represents a sampled relative starting configuration. Color encodes normalized time to capture. The panels compare policies and evader models across 500 sampled starts. [Bajcsy et al. [10], Fig. 3 (source figure)](https://arxiv.org/html/2308.16185v1#S5.F3) - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 2. Three ways to chase
 
@@ -176,7 +176,7 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 
 ![Schulman et al. Figure 1, clipped objective terms by advantage sign](CS573_Group2_Submission_Review/presentation-assets/schulman-figure-1.png)
 
-**Inspiration:** The original PPO figure plots the clipped objective for positive advantage on the left and negative advantage on the right. The red dots mark a probability ratio of 1, where the old and new policies agree on the sampled action’s probability. [Schulman et al. [3], § 3, Fig. 1 (cropped from the paper)](https://arxiv.org/pdf/1707.06347v2#page=3).
+**Inspiration:** The original PPO figure plots the clipped objective for positive advantage on the left and negative advantage on the right. The red dots mark a probability ratio of 1, where the old and new policies agree on the sampled action’s probability. [Schulman et al. [3], Section 3, Fig. 1 (cropped from the paper)](https://arxiv.org/pdf/1707.06347v2#page=3).
 
 ### Why train with this reward?
 
@@ -191,7 +191,7 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 
 ![Xu et al. Figure 6, predicted relative position and the capture cone](CS573_Group2_Submission_Review/presentation-assets/xu-figure-6.png)
 
-**Inspiration:** The authors’ diagram shows how the forecast reward uses predicted distance and angle relative to their capture cone. Their drone extension gives a linear projection in Equation 27. [Xu et al. [7], Fig. 6 and § 4.6.3, Eq. 27 (source figure)](https://www.mdpi.com/2504-446X/9/9/636) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Inspiration:** The authors’ diagram shows how the forecast reward uses predicted distance and angle relative to their capture cone. Their drone extension gives a linear projection in Equation 27. [Xu et al. [7], Fig. 6 and Section 4.6.3, Eq. 27 (source figure)](https://www.mdpi.com/2504-446X/9/9/636) - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 4. Fresh validation favored control
 
@@ -207,7 +207,7 @@ r_t=10\mathbf 1_{\mathrm{capture}}-0.01+
 
 ![Eimer et al. Figure 2, PPO return across hyperparameter values](CS573_Group2_Submission_Review/presentation-assets/eimer-figure-2.png)
 
-**Inspiration:** The four plots show how PPO return changes with clip range, entropy coefficient, or learning rate in the authors’ environments. Each point summarizes five seeds and the error bars show standard deviation. [Eimer, Lindauer, and Raileanu [8], Fig. 2 (cropped from the paper)](https://arxiv.org/pdf/2306.01324v1#page=4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Inspiration:** The four plots show how PPO return changes with clip range, entropy coefficient, or learning rate in the authors’ environments. Each point summarizes five seeds and the error bars show standard deviation. [Eimer, Lindauer, and Raileanu [8], Fig. 2 (cropped from the paper)](https://arxiv.org/pdf/2306.01324v1#page=4) - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - Validation capture rate ranks checkpoints. Ties favor lower mean time with misses counted at 50 s.
 - The winning setting has the highest mean across confirmation seeds. Its top checkpoint becomes the demo policy [1,8].
@@ -501,7 +501,7 @@ We use one evader behavior per chase. De Souza Jr. et al.’s fixed-path benchma
 
 ![De Souza Jr. et al. Figure 2, three scripted evader paths](CS573_Group2_Submission_Review/presentation-assets/desouza-figure-2.png)
 
-**Inspiration:** Arrows show the direction of travel along the three predefined routes in the authors’ fixed-path benchmark. [De Souza Jr. et al. [2], § V-A, Fig. 2 (source figure)](https://arxiv.org/html/2010.08193v2#S5.F2).
+**Inspiration:** Arrows show the direction of travel along the three predefined routes in the authors’ fixed-path benchmark. [De Souza Jr. et al. [2], Section V-A, Fig. 2 (source figure)](https://arxiv.org/html/2010.08193v2#S5.F2).
 
 <details open>
 <summary>Smooth-away</summary>
@@ -602,9 +602,9 @@ All three clips use the same smooth-away start, evader behavior, and PPO checkpo
 </details>
 
 <details open>
-<summary>Evader cap 0.20 units/s · default</summary>
+<summary>Evader cap 0.20 units/s - default</summary>
 
-[![Looping preview of Evader cap 0.20 units/s · default](readme-assets/replay-loops/evader-speed-020.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-020.mp4)
+[![Looping preview of Evader cap 0.20 units/s - default](readme-assets/replay-loops/evader-speed-020.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-020.mp4)
 
 [Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/evader-speed-020.mp4)
 
@@ -618,7 +618,7 @@ All three clips use the same smooth-away start, evader behavior, and PPO checkpo
 replays = (
     ('evader-speed-010.mp4', 'Evader cap 0.10 units/s'),
     ('evader-speed-015.mp4', 'Evader cap 0.15 units/s'),
-    ('evader-speed-020.mp4', 'Evader cap 0.20 units/s · default'),
+    ('evader-speed-020.mp4', 'Evader cap 0.20 units/s - default'),
 )
 for filename, label in replays:
     path = gallery / clips[filename]["file"]
@@ -638,36 +638,36 @@ for filename, label in replays:
 Each pair uses a matched validation case and seed. These examples show how decisions can differ. Model selection used scores across the full validation panel.
 
 <details open>
-<summary>Seed 503 · control reward</summary>
+<summary>Seed 503 - control reward</summary>
 
-[![Looping preview of Seed 503 · control reward](readme-assets/replay-loops/reward-control.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-control.mp4)
+[![Looping preview of Seed 503 - control reward](readme-assets/replay-loops/reward-control.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-control.mp4)
 
 [Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-control.mp4)
 
 </details>
 
 <details open>
-<summary>Seed 503 · 0.5 s forecast reward</summary>
+<summary>Seed 503 - 0.5 s forecast reward</summary>
 
-[![Looping preview of Seed 503 · 0.5 s forecast reward](readme-assets/replay-loops/reward-half-second.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-half-second.mp4)
+[![Looping preview of Seed 503 - 0.5 s forecast reward](readme-assets/replay-loops/reward-half-second.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-half-second.mp4)
 
 [Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/reward-half-second.mp4)
 
 </details>
 
 <details open>
-<summary>Seed 502 · validation-best checkpoint at 1.06M transitions</summary>
+<summary>Seed 502 - validation-best checkpoint at 1.06M transitions</summary>
 
-[![Looping preview of Seed 502 · validation-best checkpoint at 1.06M transitions](readme-assets/replay-loops/checkpoint-best.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-best.mp4)
+[![Looping preview of Seed 502 - validation-best checkpoint at 1.06M transitions](readme-assets/replay-loops/checkpoint-best.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-best.mp4)
 
 [Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-best.mp4)
 
 </details>
 
 <details open>
-<summary>Seed 502 · final checkpoint at 1.41M transitions</summary>
+<summary>Seed 502 - final checkpoint at 1.41M transitions</summary>
 
-[![Looping preview of Seed 502 · final checkpoint at 1.41M transitions](readme-assets/replay-loops/checkpoint-last.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-last.mp4)
+[![Looping preview of Seed 502 - final checkpoint at 1.41M transitions](readme-assets/replay-loops/checkpoint-last.gif)](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-last.mp4)
 
 [Open MP4](CS573_Group2_Submission_Review/runs/prediction-horizons/replay-gallery/checkpoint-last.mp4)
 
@@ -679,10 +679,10 @@ Each pair uses a matched validation case and seed. These examples show how decis
 ```python
 # Show matched validation examples for the reward and checkpoint comparisons.
 replays = (
-    ('reward-control.mp4', 'Seed 503 · control reward'),
-    ('reward-half-second.mp4', 'Seed 503 · 0.5 s forecast reward'),
-    ('checkpoint-best.mp4', 'Seed 502 · validation-best checkpoint at 1.06M transitions'),
-    ('checkpoint-last.mp4', 'Seed 502 · final checkpoint at 1.41M transitions'),
+    ('reward-control.mp4', 'Seed 503 - control reward'),
+    ('reward-half-second.mp4', 'Seed 503 - 0.5 s forecast reward'),
+    ('checkpoint-best.mp4', 'Seed 502 - validation-best checkpoint at 1.06M transitions'),
+    ('checkpoint-last.mp4', 'Seed 502 - final checkpoint at 1.41M transitions'),
 )
 for filename, label in replays:
     path = gallery / clips[filename]["file"]
@@ -730,7 +730,7 @@ if RECORD_FULL:
 - The 525 cases measure performance on this test grid. They do not count as 525 independent training runs.
 - The benchmark compares controllers under specified motion limits. It does not establish that PPO always catches faster evaders or wins every chase.
 
-## Appendix A · PPO and forecast equations
+## Appendix A - PPO and forecast equations
 
 ```math
 \rho_t(\theta)=\frac{\pi_\theta(\mathbf a_t\mid\mathbf o_t)}
@@ -763,7 +763,7 @@ L^{\mathrm{CLIP}}=\mathbb E_t\left[
 
 - Add $`\gamma\Phi_h(s_{t+1})-\Phi_h(s_t)`$ with zero successor potential at termination. The gate reaches zero at a $`0.4`$-unit gap [6,7].
 
-## Appendix B · Supporting results
+## Appendix B - Supporting results
 
 - [Per-condition results](CS573_Group2_Submission_Review/runs/prediction-horizons/test_by_condition.csv) and [episode data](CS573_Group2_Submission_Review/runs/prediction-horizons/test_episodes.csv), including wall contacts and close passes.
 
@@ -854,10 +854,10 @@ The four members shared the simulator, experiments, evaluation, and presentation
 
 | Order | Member | Notebook section and presentation lead |
 |---|---|---|
-| 1 | CJ Osborne | §1 · Simulator physics, observations, starting layouts, and evader behaviors. |
-| 2 | Danny Son | §§2–3, through the PPO method · Greedy and predictive baselines, continuous actions, and PPO training. |
-| 3 | Camila Basualdo Cibils | §3 reward design and §4 · Forecast-horizon experiment, validation splits, and reward selection. |
-| 4 | Kjell Gunnar Trimbo-Forthun | §§5–7 · Matched test, metrics, baseline comparison, recordings, and conclusions. |
+| 1 | CJ Osborne | Section 1 - Simulator physics, observations, starting layouts, and evader behaviors. |
+| 2 | Danny Son | Sections 2 and 3 through the PPO method - Greedy and predictive baselines, continuous actions, and PPO training. |
+| 3 | Camila Basualdo Cibils | Section 3 on reward design and Section 4 - Forecast-horizon experiment, validation splits, and reward selection. |
+| 4 | Kjell Gunnar Trimbo-Forthun | Sections 5 through 7 - Matched test, metrics, baseline comparison, recordings, and conclusions. |
 
 ## References
 

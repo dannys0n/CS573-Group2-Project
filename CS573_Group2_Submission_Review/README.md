@@ -1,4 +1,4 @@
-# Learning to Intercept an Evader in 2D · CS573 Group 2
+# Learning to Intercept an Evader in 2D - CS573 Group 2
 
 ## Run the notebook
 
