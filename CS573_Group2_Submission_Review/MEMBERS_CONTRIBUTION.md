@@ -1,8 +1,6 @@
 ## Members Contribution
 
-The four members shared the simulator, experiments, evaluation, and presentation preparation. These proposed leads divide the presentation in notebook order. The group should agree on the assignments before submission.
-
-| Order | Member | Notebook section and presentation lead |
+| Order | Member | Contribution |
 |---|---|---|
 | 1 | CJ Osborne | Section 1 - Simulator physics, observations, starting layouts, and evader behaviors. |
 | 2 | Danny Son | Sections 2 and 3 through the PPO method - Greedy and predictive baselines, continuous actions, and PPO training. |
